@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Reveal } from './reveal'
 import { useLanguage } from '@/lib/language-context'
@@ -25,12 +25,12 @@ export function FinalCta() {
               </p>
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button
-                  render={<a href="#early-access" />}
+                  render={<a href="#download" />}
                   size="lg"
                   className="bg-primary shadow-[0_0_32px_oklch(0.68_0.26_295/0.6)] hover:bg-primary/90"
                   nativeButton={false}
                 >
-                  {t('cta.primary')} <ArrowRight className="size-4" />
+                  <Download className="size-4" /> {t('cta.primary')} <ArrowRight className="size-4" />
                 </Button>
                 <Button
                   render={<a href="#preview" />}

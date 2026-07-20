@@ -22,13 +22,13 @@ const translations = {
     'nav.faq': 'FAQ',
 
     // Hero
-    'hero.badge': 'Segera Hadir — AKURA POS',
+    'hero.badge': 'Tersedia Sekarang — AKURA POS v1.0.12',
     'hero.title': 'Kelola Bisnis Lebih Mudah dengan',
     'hero.titleHighlight': 'AKURA POS',
     'hero.description': 'Sistem Point of Sale modern untuk membantu bisnis Anda mengelola transaksi, stok, laporan, dan pelanggan dalam satu platform.',
-    'hero.cta': 'Gabung Early Access',
+    'hero.cta': 'Download Sekarang',
     'hero.features': 'Lihat Fitur',
-    'hero.stats': ' bisnis telah bergabung dalam daftar tunggu',
+    'hero.stats': 'Prototype Release',
 
     // Trusted By
     'trusted.title': 'Dipercaya oleh',
@@ -99,7 +99,7 @@ const translations = {
     'pricing.subtitle': 'Harga final akan diumumkan saat peluncuran resmi.',
     'pricing.popular': 'Paling Popular',
     'pricing.comingSoon': 'Segara Hadir',
-    'pricing.cta': 'Gabung Early Access',
+    'pricing.cta': 'Download Sekarang',
     'pricing.basic': 'Basic',
     'pricing.basicTag': 'Untuk UMKM kecil',
     'pricing.pro': 'Pro',
@@ -143,29 +143,45 @@ const translations = {
     'early.successDesc': 'Kami akan menghubungi Anda melalui email/WhatsApp saat AKURA siap diluncurkan.',
     'early.backHome': 'Kembali ke Beranda',
 
+    // Download
+    'download.title': 'Download AKURA POS',
+    'download.description': 'AKURA POS v1.0.12 sudah tersedia untuk diunduh. Pilih sumber download yang Anda inginkan.',
+    'download.version': 'v1.0.12 — Prototype Release',
+    'download.github': 'GitHub Releases',
+    'download.githubDesc': 'Download langsung dari repository resmi GitHub.',
+    'download.drive': 'Google Drive',
+    'download.driveDesc': 'Mirror alternatif via Google Drive.',
+    'download.btn': 'Download',
+    'download.includesTitle': 'Yang termasuk dalam release ini:',
+    'download.highlight1': 'Manajemen transaksi',
+    'download.highlight2': 'Manajemen stok & produk',
+    'download.highlight3': 'Laporan penjualan',
+    'download.highlight4': 'Multi staff & role',
+    'download.note': 'Versi prototype — beberapa fitur masih dalam pengembangan.',
+
     // Testimonials
     'testimonials.title': 'Apa Kata Mereka?',
-    'testimonials.subtitle': 'Feedback dari bisnis yang sudah bergabung dalam daftar tunggu AKURA.',
+    'testimonials.subtitle': 'Feedback dari bisnis yang sudah menggunakan AKURA.',
 
     // FAQ
     'faq.title': 'Pertanyaan yang Sering Diajukan',
     'faq.umkm.question': 'Apakah AKURA cocok untuk UMKM?',
     'faq.umkm.answer': 'Tentu. AKURA dirancang khusus agar mudah digunakan oleh UMKM, retail, café, restoran, dan minimarket — tanpa perlu pengetahuan teknis.',
     'faq.available.question': 'Apakah AKURA sudah bisa digunakan sekarang?',
-    'faq.available.answer': 'AKURA sedang dalam tahap pengembangan. Anda dapat mendaftar Early Access untuk menjadi pengguna pertama saat platform resmi diluncurkan.',
+    'faq.available.answer': 'Ya! AKURA v1.0.12 sudah tersedia sebagai prototype release. Anda bisa langsung download dan gunakan untuk bisnis Anda.',
     'faq.qris.question': 'Apakah mendukung QRIS?',
     'faq.qris.answer': 'Ya. AKURA mendukung pembayaran QRIS dan metode pembayaran digital lainnya untuk mempermudah transaksi pelanggan Anda.',
     'faq.multiBranch.question': 'Apakah bisa digunakan untuk multi cabang?',
     'faq.multiBranch.answer': 'Bisa. Fitur multi-cabang memungkinkan Anda mengelola seluruh cabang bisnis dari satu dashboard terpusat.',
     'faq.mobile.question': 'Apakah tersedia aplikasi mobile?',
     'faq.mobile.answer': 'AKURA dirancang responsif dan dapat diakses dari berbagai perangkat. Aplikasi mobile khusus sedang dalam roadmap pengembangan kami.',
-    'faq.earlyAccess.question': 'Bagaimana cara mendapatkan Early Access?',
-    'faq.earlyAccess.answer': 'Cukup isi formulir Early Access di halaman ini dengan data bisnis Anda. Kami akan menghubungi Anda saat akses awal tersedia.',
+    'faq.earlyAccess.question': 'Bagaimana cara download AKURA?',
+    'faq.earlyAccess.answer': 'Klik tombol Download di halaman ini, lalu pilih sumber download (GitHub atau Google Drive). Aplikasi akan langsung terunduh.',
 
     // Final CTA
     'cta.title': 'Siap Membawa Bisnis Anda ke Level Berikutnya?',
-    'cta.description': 'Gabung Early Access AKURA sekarang dan jadilah bagian dari pengguna pertama saat platform resmi diluncurkan.',
-    'cta.primary': 'Gabung Early Access',
+    'cta.description': 'Download AKURA POS sekarang dan mulai kelola bisnis Anda dengan lebih mudah dan efisien.',
+    'cta.primary': 'Download Sekarang',
     'cta.secondary': 'Lihat Preview Dashboard',
 
     // Footer
@@ -185,13 +201,13 @@ const translations = {
     'nav.faq': 'FAQ',
 
     // Hero
-    'hero.badge': 'Coming Soon — AKURA POS',
+    'hero.badge': 'Available Now — AKURA POS v1.0.12',
     'hero.title': 'Manage Your Business Easier with',
     'hero.titleHighlight': 'AKURA POS',
     'hero.description': 'Modern Point of Sale system to help your business manage transactions, inventory, reports, and customers in one platform.',
-    'hero.cta': 'Join Early Access',
+    'hero.cta': 'Download Now',
     'hero.features': 'See Features',
-    'hero.stats': ' businesses have joined the waiting list',
+    'hero.stats': 'Prototype Release',
 
     // Trusted By
     'trusted.title': 'Trusted by',
@@ -265,7 +281,7 @@ const translations = {
     'pricing.subtitle': 'Final pricing will be announced at official launch.',
     'pricing.popular': 'Most Popular',
     'pricing.comingSoon': 'Coming Soon',
-    'pricing.cta': 'Join Early Access',
+    'pricing.cta': 'Download Now',
     'pricing.basic': 'Basic',
     'pricing.basicTag': 'For small SMEs',
     'pricing.pro': 'Pro',
@@ -309,29 +325,45 @@ const translations = {
     'early.successDesc': 'We will contact you via email/WhatsApp when AKURA is ready to launch.',
     'early.backHome': 'Back to Home',
 
+    // Download
+    'download.title': 'Download AKURA POS',
+    'download.description': 'AKURA POS v1.0.12 is now available for download. Choose your preferred download source.',
+    'download.version': 'v1.0.12 — Prototype Release',
+    'download.github': 'GitHub Releases',
+    'download.githubDesc': 'Download directly from the official GitHub repository.',
+    'download.drive': 'Google Drive',
+    'download.driveDesc': 'Alternative mirror via Google Drive.',
+    'download.btn': 'Download',
+    'download.includesTitle': 'Included in this release:',
+    'download.highlight1': 'Transaction management',
+    'download.highlight2': 'Stock & product management',
+    'download.highlight3': 'Sales reports',
+    'download.highlight4': 'Multi staff & roles',
+    'download.note': 'Prototype version — some features are still under development.',
+
     // Testimonials
     'testimonials.title': 'What They Say?',
-    'testimonials.subtitle': 'Feedback from businesses that have joined the AKURA waiting list.',
+    'testimonials.subtitle': 'Feedback from businesses using AKURA.',
 
     // FAQ
     'faq.title': 'Frequently Asked Questions',
     'faq.umkm.question': 'Is AKURA suitable for SMEs?',
     'faq.umkm.answer': 'Absolutely. AKURA is specifically designed to be easy to use for SMEs, retail, cafés, restaurants, and minimarkets — without requiring technical knowledge.',
     'faq.available.question': 'Is AKURA available now?',
-    'faq.available.answer': 'AKURA is currently under development. You can sign up for Early Access to become one of the first users when the platform officially launches.',
+    'faq.available.answer': 'Yes! AKURA v1.0.12 is available as a prototype release. You can download and start using it for your business right away.',
     'faq.qris.question': 'Does it support QRIS?',
     'faq.qris.answer': 'Yes. AKURA supports QRIS payments and other digital payment methods to facilitate your customer transactions.',
     'faq.multiBranch.question': 'Can it be used for multiple branches?',
     'faq.multiBranch.answer': 'Yes. The multi-branch feature allows you to manage all your business branches from one centralized dashboard.',
     'faq.mobile.question': 'Is there a mobile app?',
     'faq.mobile.answer': 'AKURA is designed to be responsive and accessible from various devices. A dedicated mobile app is currently on our development roadmap.',
-    'faq.earlyAccess.question': 'How do I get Early Access?',
-    'faq.earlyAccess.answer': 'Simply fill out the Early Access form on this page with your business information. We will contact you when early access becomes available.',
+    'faq.earlyAccess.question': 'How do I download AKURA?',
+    'faq.earlyAccess.answer': 'Click the Download button on this page, then choose your download source (GitHub or Google Drive). The app will download immediately.',
 
     // Final CTA
     'cta.title': 'Ready to Take Your Business to the Next Level?',
-    'cta.description': 'Join AKURA Early Access now and be part of the first users when the platform is officially launched.',
-    'cta.primary': 'Join Early Access',
+    'cta.description': 'Download AKURA POS now and start managing your business more easily and efficiently.',
+    'cta.primary': 'Download Now',
     'cta.secondary': 'View Dashboard Preview',
 
     // Footer

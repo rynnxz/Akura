@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight, Download, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DashboardMockup } from './dashboard-mockup'
 import { useLanguage } from '@/lib/language-context'
@@ -48,7 +48,7 @@ export function Hero() {
             className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
             {t('hero.description')}
-            </motion.p>
+          </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -57,12 +57,12 @@ export function Hero() {
             className="mt-8 flex flex-col gap-3 sm:flex-row"
           >
             <Button
-              render={<a href="#early-access" />}
+              render={<a href="#download" />}
               size="lg"
               className="bg-primary shadow-[0_0_32px_oklch(0.68_0.26_295/0.55)] hover:bg-primary/90"
               nativeButton={false}
             >
-              {t('hero.cta')} <ArrowRight className="size-4" />
+              <Download className="size-4" /> {t('hero.cta')} <ArrowRight className="size-4" />
             </Button>
             <Button
               render={<a href="#fitur" />}
@@ -76,8 +76,8 @@ export function Hero() {
           </motion.div>
 
           <p className="mt-6 text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">357+</span>
-            {t('hero.stats')}
+            <span className="font-semibold text-foreground">v1.0.12</span>
+            {' — '}{t('hero.stats')}
           </p>
         </div>
 

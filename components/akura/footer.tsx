@@ -18,8 +18,8 @@ const columns = [
     links: [
       { label: 'footer.about', href: '#top' },
       { label: 'FAQ', href: '#faq' },
-      { label: 'Early Access', href: '#early-access' },
-      { label: 'footer.contact', href: '#early-access' },
+      { label: 'Download', href: '#download' },
+      { label: 'footer.contact', href: '#download' },
     ],
   },
 ]

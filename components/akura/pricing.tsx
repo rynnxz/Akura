@@ -97,7 +97,7 @@ export function Pricing() {
                   ))}
                 </ul>
                 <Button
-                  render={<a href="#early-access" />}
+                  render={<a href="#download" />}
                   className={cn(
                     'mt-7 w-full',
                     plan.popular
