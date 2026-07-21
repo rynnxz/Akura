@@ -145,12 +145,10 @@ const translations = {
 
     // Download
     'download.title': 'Download AKURA POS',
-    'download.description': 'AKURA POS v1.0.12 sudah tersedia untuk diunduh. Pilih sumber download yang Anda inginkan.',
+    'download.description': 'AKURA POS v1.0.12 sudah tersedia untuk diunduh.',
     'download.version': 'v1.0.12 — Prototype Release',
-    'download.github': 'GitHub Releases',
-    'download.githubDesc': 'Download langsung dari repository resmi GitHub.',
-    'download.drive': 'Google Drive',
-    'download.driveDesc': 'Mirror alternatif via Google Drive.',
+    'download.official': 'Download Resmi',
+    'download.officialDesc': 'Download langsung dari server resmi AKURA.',
     'download.btn': 'Download',
     'download.includesTitle': 'Yang termasuk dalam release ini:',
     'download.highlight1': 'Manajemen transaksi',
@@ -327,12 +325,10 @@ const translations = {
 
     // Download
     'download.title': 'Download AKURA POS',
-    'download.description': 'AKURA POS v1.0.12 is now available for download. Choose your preferred download source.',
+    'download.description': 'AKURA POS v1.0.12 is now available for download.',
     'download.version': 'v1.0.12 — Prototype Release',
-    'download.github': 'GitHub Releases',
-    'download.githubDesc': 'Download directly from the official GitHub repository.',
-    'download.drive': 'Google Drive',
-    'download.driveDesc': 'Alternative mirror via Google Drive.',
+    'download.official': 'Official Download',
+    'download.officialDesc': 'Download directly from the official AKURA server.',
     'download.btn': 'Download',
     'download.includesTitle': 'Included in this release:',
     'download.highlight1': 'Transaction management',
