@@ -1,5 +1,6 @@
 import { AiAssistant } from '@/components/akura/ai-assistant'
 import { Benefits } from '@/components/akura/benefits'
+import { Changelog } from '@/components/akura/changelog'
 import { DownloadSection } from '@/components/akura/download'
 import { Faq } from '@/components/akura/faq'
 import { Features } from '@/components/akura/features'
@@ -24,6 +25,7 @@ export default function Page() {
       <AiAssistant />
       <Pricing />
       <DownloadSection />
+      <Changelog />
       <Testimonials />
       <Faq />
       <FinalCta />
