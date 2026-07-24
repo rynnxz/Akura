@@ -76,7 +76,7 @@ export function Hero() {
           </motion.div>
 
           <p className="mt-6 text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">v1.0.13</span>
+            <span className="font-semibold text-foreground">v1.0.14</span>
             {' — '}{t('hero.stats')}
           </p>
         </div>

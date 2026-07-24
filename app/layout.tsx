@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'AKURA POS -|- Kelola Bisnis Lebih Mudah',
   description:
-    'Sistem Point of Sale modern untuk UMKM, retail, restoran, café, dan minimarket di Indonesia. Kelola transaksi, stok, laporan, dan pelanggan dalam satu platform. Download sekarang v1.0.12.',
+    'Sistem Point of Sale modern untuk UMKM, retail, restoran, café, dan minimarket di Indonesia. Kelola transaksi, stok, laporan, dan pelanggan dalam satu platform. Download sekarang v1.0.14.',
   generator: 'v0.app',
   icons: {
     icon: [

@@ -1,63 +1,78 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { RefreshCw, BarChart3, Package, Palette, Bug } from 'lucide-react'
+import {
+  Bug,
+  CircleAlert,
+  FlaskConical,
+  Info,
+  ShieldCheck,
+  Smartphone,
+} from 'lucide-react'
 import { Reveal } from './reveal'
 import { useLanguage } from '@/lib/language-context'
 
 const categories = [
   {
-    icon: RefreshCw,
-    titleKey: 'changelog.refund',
+    icon: ShieldCheck,
+    titleKey: 'changelog.security',
     items: [
-      'changelog.refund1',
-      'changelog.refund2',
-      'changelog.refund3',
-      'changelog.refund4',
-      'changelog.refund5',
-    ],
-  },
-  {
-    icon: BarChart3,
-    titleKey: 'changelog.reports',
-    items: [
-      'changelog.reports1',
-      'changelog.reports2',
-      'changelog.reports3',
-      'changelog.reports4',
-      'changelog.reports5',
-    ],
-  },
-  {
-    icon: Package,
-    titleKey: 'changelog.product',
-    items: [
-      'changelog.product1',
-      'changelog.product2',
-      'changelog.product3',
-      'changelog.product4',
-    ],
-  },
-  {
-    icon: Palette,
-    titleKey: 'changelog.ui',
-    items: [
-      'changelog.ui1',
-      'changelog.ui2',
-      'changelog.ui3',
-      'changelog.ui4',
-      'changelog.ui5',
+      'changelog.security1',
+      'changelog.security2',
+      'changelog.security3',
+      'changelog.security4',
+      'changelog.security5',
     ],
   },
   {
     icon: Bug,
-    titleKey: 'changelog.other',
+    titleKey: 'changelog.fixes',
     items: [
-      'changelog.other1',
-      'changelog.other2',
-      'changelog.other3',
-      'changelog.other4',
-      'changelog.other5',
+      'changelog.fixes1',
+      'changelog.fixes2',
+      'changelog.fixes3',
+      'changelog.fixes4',
+      'changelog.fixes5',
+    ],
+  },
+  {
+    icon: Smartphone,
+    titleKey: 'changelog.android',
+    items: [
+      'changelog.android1',
+      'changelog.android2',
+      'changelog.android3',
+      'changelog.android4',
+    ],
+  },
+  {
+    icon: FlaskConical,
+    titleKey: 'changelog.testing',
+    items: [
+      'changelog.testing1',
+      'changelog.testing2',
+      'changelog.testing3',
+      'changelog.testing4',
+      'changelog.testing5',
+    ],
+  },
+  {
+    icon: CircleAlert,
+    titleKey: 'changelog.notes',
+    items: [
+      'changelog.notes1',
+      'changelog.notes2',
+      'changelog.notes3',
+      'changelog.notes4',
+      'changelog.notes5',
+    ],
+  },
+  {
+    icon: Info,
+    titleKey: 'changelog.versionInfo',
+    items: [
+      'changelog.versionName',
+      'changelog.buildNumber',
     ],
   },
 ]
@@ -76,6 +91,9 @@ export function Changelog() {
             </h2>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
               {t('changelog.description')}
+            </p>
+            <p className="mt-3 text-sm font-medium text-primary">
+              {t('changelog.releaseDate')}
             </p>
           </div>
         </Reveal>
