@@ -1,77 +1,103 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Bot, FileText, PackageMinus, Sparkles, TrendingUp } from 'lucide-react'
-import { Reveal } from './reveal'
+import Link from 'next/link'
 import { useLanguage } from '@/lib/language-context'
-
-const points = [
-  { icon: PackageMinus, label: 'ai.prediction' },
-  { icon: TrendingUp, label: 'ai.recommendation' },
-  { icon: Sparkles, label: 'ai.insight' },
-  { icon: FileText, label: 'ai.summary' },
-]
+import { pricingConfig, formatIDR } from '@/content/pricing'
+import { track } from '@/lib/analytics'
 
 export function AiAssistant() {
-  const { t } = useLanguage()
+  const { t, pick } = useLanguage()
+  const ai = pricingConfig.aiToken
+
   return (
-    <section className="relative py-24">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-primary/30 bg-card/40 p-8 sm:p-12">
-            {/* animated particles / glows */}
-            <div className="pointer-events-none absolute inset-0">
-              {[
-                'left-[10%] top-[20%]',
-                'left-[80%] top-[30%]',
-                'left-[60%] top-[70%]',
-                'left-[25%] top-[75%]',
-                'left-[90%] top-[60%]',
-              ].map((pos, i) => (
-                <motion.span
-                  key={i}
-                  className={`absolute ${pos} size-1.5 rounded-full bg-accent`}
-                  animate={{ opacity: [0.2, 1, 0.2], y: [0, -12, 0] }}
-                  transition={{
-                    duration: 3 + i,
-                    repeat: Number.POSITIVE_INFINITY,
-                    ease: 'easeInOut',
-                  }}
-                />
-              ))}
-              <div className="absolute -right-20 top-0 size-72 rounded-full bg-primary/25 blur-[100px]" />
-              <div className="absolute -bottom-24 left-10 size-72 rounded-full bg-accent/20 blur-[100px]" />
+    <section id="token-ai" className="border-b-2 border-border-strong py-12 lg:py-16">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-start gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+              {t('pricingPage.tokenAiTitle')}
+            </h2>
+            <p className="mt-2 text-base text-muted-foreground">
+              {t('pricingPage.tokenAiSubtitle')}
+            </p>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              <span className="border-2 border-border-strong bg-secondary px-3 py-1 font-tabular text-xs font-bold text-foreground">
+                {t('pricingPage.freeBadge')}
+              </span>
+              <span className="stabilo-highlight border-2 border-border-strong px-3 py-1 font-tabular text-xs font-extrabold">
+                {t('pricingPage.proBadge')}
+              </span>
+              <span className="border-2 border-border-strong bg-secondary px-3 py-1 font-tabular text-xs font-bold text-foreground">
+                {t('pricingPage.licenseBadge')}
+              </span>
             </div>
 
-            <div className="relative grid items-center gap-10 lg:grid-cols-2">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-medium">
-                  <Bot className="size-3.5 text-primary" /> {t('ai.badge')}
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {ai.capabilities.map((cap, idx) => (
+                <div key={idx} className="receipt-surface p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-extrabold text-foreground">
+                      {pick(cap.title)}
+                    </h3>
+                    <span className="stabilo-highlight shrink-0 font-tabular text-xs">
+                      {cap.costTokens} {t('pricingPage.tokensUnit')}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    {pick(cap.description)}
+                  </p>
                 </div>
-                <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-                  {t('ai.title')}{' '}
-                  <span className="text-gradient">{t('ai.titleHighlight')}</span>
-                </h2>
-                <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-                  {t('ai.description')}
-                </p>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="receipt-ticket receipt-zigzag-bottom p-6">
+              <div className="flex items-center justify-between gap-2 border-b-2 border-border-strong pb-3">
+                <h3 className="font-display text-lg font-extrabold text-foreground">
+                  {pick(ai.name)}
+                </h3>
+                <span className="ink-stamp text-[11px] text-primary">
+                  {t('pricing.statusPreview')}
+                </span>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                {points.map((p, i) => (
-                  <Reveal key={p.label} delay={i * 0.07}>
-                    <div className="glass flex items-center gap-3 rounded-xl p-4">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
-                        <p.icon className="size-4.5" />
+              <ul className="mt-4 space-y-3">
+                {ai.packages.map((pkg) => (
+                  <li
+                    key={pkg.id}
+                    className={`border-2 border-border-strong p-3.5 ${
+                      pkg.popular ? 'bg-secondary' : 'bg-card'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-tabular text-base font-extrabold text-foreground">
+                        {pkg.tokens} {t('pricingPage.tokensUnit')}
                       </span>
-                      <span className="text-sm font-medium">{t(p.label)}</span>
+                      <span className="stabilo-highlight font-tabular text-lg font-extrabold">
+                        {formatIDR(pkg.priceIDR)}
+                      </span>
                     </div>
-                  </Reveal>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {pick(pkg.usageNote)}
+                    </p>
+                  </li>
                 ))}
+              </ul>
+
+              <div className="receipt-perforation mt-5 pt-4">
+                <Link
+                  href="#waitlist"
+                  onClick={() => track('plan_select', { tier: 'ai_token' })}
+                  className="btn-primary-stamp inline-flex min-h-11 w-full items-center justify-center px-4 py-2.5 text-sm font-extrabold"
+                >
+                  {t('pricing.ctaPreview')}
+                </Link>
               </div>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

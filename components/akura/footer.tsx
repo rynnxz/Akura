@@ -1,93 +1,84 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useLanguage } from '@/lib/language-context'
-
-const columns = [
-  {
-    title: 'footer.product',
-    links: [
-      { label: 'nav.features', href: '#fitur' },
-      { label: 'nav.preview', href: '#preview' },
-      { label: 'nav.pricing', href: '#harga' },
-      { label: 'AKURA AI', href: '#fitur' },
-    ],
-  },
-  {
-    title: 'footer.company',
-    links: [
-      { label: 'footer.about', href: '#top' },
-      { label: 'FAQ', href: '#faq' },
-      { label: 'Download', href: '#download' },
-      { label: 'footer.contact', href: 'https://instagram.com/pakeakura' },
-    ],
-  },
-]
+import { brandConfig, buildWhatsAppUrl } from '@/config/brand'
 
 export function Footer() {
   const { t } = useLanguage()
+  const year = new Date().getFullYear()
+
   return (
-    <footer className="border-t border-border/60 py-14">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-4">
-          <div className="lg:col-span-2">
-            <a href="#top" className="flex items-center gap-2">
-              <Image 
-                src="/akura-light.png" 
-                alt="AKURA Logo" 
-                width={32} 
-                height={32}
-                className="size-8 object-contain dark:hidden"
-              />
-              <Image 
-                src="/akura-dark.png" 
-                alt="AKURA Logo" 
-                width={32} 
-                height={32}
-                className="hidden size-8 object-contain dark:block"
-              />
-              <span className="text-lg font-semibold tracking-tight">AKURA</span>
+    <footer className="border-t-2 border-border-strong bg-secondary/60 py-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <Image
+              src={brandConfig.logo.src}
+              alt={brandConfig.logo.alt}
+              width={28}
+              height={28}
+              loading="lazy"
+              className="size-7 object-contain"
+            />
+            <span className="font-display text-base font-extrabold text-foreground">
+              {brandConfig.productName}
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Footer Navigation"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-extrabold text-foreground"
+          >
+            <Link href="/harga" className="inline-flex min-h-11 items-center hover:text-primary">
+              /harga
+            </Link>
+            <Link href="/lisensi" className="inline-flex min-h-11 items-center hover:text-primary">
+              /lisensi
+            </Link>
+            <Link href="/rilis" className="inline-flex min-h-11 items-center hover:text-primary">
+              /rilis
+            </Link>
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-primary">
+              /privacy
+            </Link>
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-primary">
+              /terms
+            </Link>
+          </nav>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-tabular text-xs font-bold text-foreground">
+            <a
+              href={buildWhatsAppUrl(
+                `Halo tim ${brandConfig.productName}, saya ingin bertanya soal aplikasi kasir.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-primary"
+            >
+              WA {brandConfig.contact.whatsappDisplay}
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              {t('footer.description')}
-            </p>
-            <div className="mt-6 flex gap-3">
-              <a
-                href="https://instagram.com/pakeakura"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex size-9 items-center justify-center rounded-lg border border-border bg-secondary/40 text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
-              >
-                <svg className="size-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
-                </svg>
-              </a>
-            </div>
+            <a
+              href={`mailto:${brandConfig.contact.supportEmail}`}
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-primary"
+            >
+              {brandConfig.contact.supportEmail}
+            </a>
+            <a
+              href={brandConfig.contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-primary"
+            >
+              {brandConfig.contact.instagramHandle}
+            </a>
           </div>
-
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="text-sm font-semibold">{t(col.title)}</h3>
-              <ul className="mt-4 space-y-3">
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    <a
-                      href={l.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {t(l.label)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
         </div>
 
-        <div className="mt-12 border-t border-border/60 pt-6 text-center text-sm text-muted-foreground">
-          {t('footer.copyright')}
-        </div>
+        <p className="mt-4 border-t border-dashed border-border-strong pt-4 font-tabular text-[11px] text-muted-foreground">
+          © {year} {brandConfig.productName}. {t('footer.copyrightSuffix')}
+        </p>
       </div>
     </footer>
   )

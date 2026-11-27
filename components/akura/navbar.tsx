@@ -1,164 +1,173 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Download, Menu, X } from 'lucide-react'
 import Image from 'next/image'
-import { Button } from '@/components/ui/button'
+import Link from 'next/link'
 import { ThemeToggle } from './theme-toggle'
 import { LanguageToggle } from './language-toggle'
 import { useLanguage } from '@/lib/language-context'
-import { cn } from '@/lib/utils'
+import { brandConfig } from '@/config/brand'
+import { track } from '@/lib/analytics'
+import type { TranslationKey } from '@/content/site.id'
 
-const links = [
-  { label: 'nav.features', href: '#fitur' },
-  { label: 'nav.preview', href: '#preview' },
-  { label: 'nav.benefit', href: '#benefit' },
-  { label: 'nav.pricing', href: '#harga' },
-  { label: 'nav.faq', href: '#faq' },
+// Section 5: Strictly 3 links in header (Harga, Lisensi, Rilis)
+const navLinks: Array<{ labelKey: TranslationKey; href: string }> = [
+  { labelKey: 'nav.pricing', href: '/#harga' },
+  { labelKey: 'nav.license', href: '/lisensi' },
+  { labelKey: 'nav.releases', href: '/rilis' },
 ]
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('')
+  const [hidden, setHidden] = useState(false)
+  const lastScrollY = useRef(0)
   const { t } = useLanguage()
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12)
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && open) {
+        setOpen(false)
+      }
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   useEffect(() => {
-    const sections = links.map((link) => ({
-      id: link.href.substring(1),
-      element: document.getElementById(link.href.substring(1)),
-    }))
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`)
-          }
-        })
-      },
-      {
-        rootMargin: '-10% 0px -60% 0px',
-        threshold: 0.1,
+    const onScroll = () => {
+      const currentY = window.scrollY
+      if (open || currentY < 56) {
+        setHidden(false)
+        lastScrollY.current = currentY
+        return
       }
-    )
-
-    sections.forEach((section) => {
-      if (section.element) {
-        observer.observe(section.element)
+      const delta = currentY - lastScrollY.current
+      if (delta > 8) {
+        setHidden(true)
+        lastScrollY.current = currentY
+      } else if (delta < -8) {
+        setHidden(false)
+        lastScrollY.current = currentY
       }
-    })
-
-    return () => {
-      sections.forEach((section) => {
-        if (section.element) {
-          observer.unobserve(section.element)
-        }
-      })
     }
-  }, [])
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [open])
 
   return (
     <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled
-          ? 'border-b border-border/60 bg-background/70 backdrop-blur-xl'
-          : 'border-b border-transparent',
-      )}
+      className={`sticky top-0 z-50 border-b-2 border-border-strong bg-background/95 backdrop-blur-xs transition-transform duration-200 ${
+        hidden && !open ? '-translate-y-full' : 'translate-y-0'
+      }`}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 lg:px-8">
-        {/* Logo - Left */}
-        <a href="#top" className="flex items-center gap-2 shrink-0">
-          <Image 
-            src="/akura-light.png" 
-            alt="AKURA Logo" 
-            width={32} 
-            height={32}
-            className="size-8 object-contain dark:hidden"
+      <nav
+        aria-label="Primary Navigation"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
+      >
+        <Link
+          href="/"
+          className="flex min-h-11 items-center gap-2.5 px-1 py-1 text-foreground transition-opacity hover:opacity-85"
+        >
+          <Image
+            src={brandConfig.logo.src}
+            alt={brandConfig.logo.alt}
+            width={34}
+            height={34}
+            priority
+            className="size-8 shrink-0 object-contain"
           />
-          <Image 
-            src="/akura-dark.png" 
-            alt="AKURA Logo" 
-            width={32} 
-            height={32}
-            className="hidden size-8 object-contain dark:block"
-          />
-          <span className="text-lg font-semibold tracking-tight">AKURA</span>
-        </a>
+          <span className="font-display text-lg font-extrabold tracking-tight">
+            {brandConfig.brandName}
+          </span>
+        </Link>
 
-        {/* Navigation Links - Center */}
-        <div className="hidden flex-1 items-center justify-center gap-8 md:flex">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className={cn(
-                'text-sm transition-colors relative',
-                activeSection === l.href
-                  ? 'text-primary font-medium'
-                  : 'text-muted-foreground hover:text-foreground'
-              )}
+        {/* Desktop 3 Links */}
+        <div className="hidden items-center gap-2 md:flex">
+          {navLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-11 items-center px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-secondary"
             >
-              {t(l.label)}
-              {activeSection === l.href && (
-                <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full shadow-[0_0_8px_oklch(0.68_0.26_295/0.8)]" />
-              )}
-            </a>
+              {t(item.labelKey)}
+            </Link>
           ))}
         </div>
 
-        {/* Actions - Right */}
-        <div className="hidden items-center gap-3 md:flex shrink-0">
+        {/* Desktop Controls */}
+        <div className="hidden items-center gap-2 md:flex">
           <LanguageToggle />
           <ThemeToggle />
+          <Link
+            href="/#download"
+            onClick={() => track('cta_click', { location: 'navbar_download' })}
+            className="btn-primary-stamp inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide"
+          >
+            <Download className="size-3.5" aria-hidden="true" />
+            <span>{t('nav.downloadCta')}</span>
+          </Link>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="md:hidden text-foreground"
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="size-6" /> : <Menu className="size-6" />}
-        </button>
+        {/* Mobile Controls */}
+        <div className="flex items-center gap-2 md:hidden">
+          <LanguageToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-expanded={open}
+            aria-controls="mobile-nav-panel"
+            aria-label={open ? t('nav.closeMenu') : t('nav.menuButton')}
+            className="inline-flex min-h-11 items-center gap-1.5 border-2 border-border-strong bg-card px-3 py-2 text-xs font-bold text-foreground transition-colors hover:bg-secondary"
+          >
+            {open ? (
+              <>
+                <X className="size-4" aria-hidden="true" />
+                <span>{t('nav.closeMenu')}</span>
+              </>
+            ) : (
+              <>
+                <Menu className="size-4" aria-hidden="true" />
+                <span>{t('nav.menuButton')}</span>
+              </>
+            )}
+          </button>
+        </div>
       </nav>
 
+      {/* Mobile Dropdown Panel */}
       {open && (
-        <div className="border-t border-border/60 bg-background/95 backdrop-blur-xl md:hidden">
-          <div className="flex flex-col gap-1 px-5 py-4">
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
+        <div
+          id="mobile-nav-panel"
+          className="border-t-2 border-border-strong bg-card px-4 py-4 md:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            {navLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
                 onClick={() => setOpen(false)}
-                className={cn(
-                  'rounded-lg px-3 py-2.5 text-sm transition-colors',
-                  activeSection === l.href
-                    ? 'bg-primary/10 text-primary font-medium'
-                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
-                )}
+                className="flex min-h-11 items-center px-3 py-2 text-base font-bold text-foreground transition-colors hover:bg-secondary"
               >
-                {t(l.label)}
-              </a>
+                {t(item.labelKey)}
+              </Link>
             ))}
-            <div className="mt-2 flex items-center gap-2">
-              {/* Combined Toggles */}
-              <div className="flex items-center gap-2 rounded-full border border-border/80 bg-secondary/40 px-2 py-1.5">
-                <LanguageToggle />
-                <ThemeToggle />
-              </div>
-            </div>
+          </div>
+
+          <div className="receipt-perforation mt-3 flex flex-wrap items-center justify-between gap-3 pt-3">
+            <ThemeToggle />
+            <Link
+              href="/#download"
+              onClick={() => {
+                setOpen(false)
+                track('cta_click', { location: 'mobile_nav_download' })
+              }}
+              className="btn-primary-stamp inline-flex min-h-11 flex-1 items-center justify-center gap-2 px-4 py-2 text-xs font-extrabold uppercase"
+            >
+              <Download className="size-4" aria-hidden="true" />
+              <span>{t('nav.downloadCta')}</span>
+            </Link>
           </div>
         </div>
       )}
