@@ -10,6 +10,8 @@ import {
 import { landingFaqItems, faqItems, licenseFaqItems } from '../content/faq.ts'
 import { changelogReleases } from '../content/changelog.ts'
 import { pricingConfig } from '../content/pricing.ts'
+import { useCasePages } from '../content/use-cases.ts'
+import { blogPosts } from '../content/blog.ts'
 import { brandConfig } from '../config/brand.ts'
 
 function collectStrings(obj: unknown, prefix = 'root'): Array<{ path: string; value: string }> {
@@ -63,6 +65,8 @@ const allContentStrings = [
   ...collectStrings(licenseFaqItems, 'licenseFaqItems'),
   ...collectStrings(changelogReleases, 'changelogReleases'),
   ...collectStrings(pricingConfig, 'pricingConfig'),
+  ...collectStrings(useCasePages, 'useCasePages'),
+  ...collectStrings(blogPosts, 'blogPosts'),
   ...collectStrings(brandConfig, 'brandConfig'),
 ]
 

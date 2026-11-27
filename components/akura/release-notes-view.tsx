@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { AlertCircle, ArrowLeft, Download } from 'lucide-react'
-import { LenisProvider } from '@/motion/lenis-provider'
 import { Navbar } from './navbar'
 import { Footer } from './footer'
 import { useLanguage } from '@/lib/language-context'
@@ -13,8 +12,7 @@ export function ReleaseNotesView() {
   const { t, pick } = useLanguage()
 
   return (
-    <LenisProvider>
-      <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
         <Navbar />
         <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <Link
@@ -110,6 +108,5 @@ export function ReleaseNotesView() {
         </main>
         <Footer />
       </div>
-    </LenisProvider>
   )
 }

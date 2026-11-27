@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { ArrowLeft, Check, X } from 'lucide-react'
-import { LenisProvider } from '@/motion/lenis-provider'
 import { Navbar } from './navbar'
 import { FaqFooterScene } from '@/components/scenes/faq-footer-scene'
 import { WaitlistForm } from './waitlist-form'
@@ -16,8 +15,7 @@ export function LicensePageView() {
 
 
   return (
-    <LenisProvider>
-      <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
         <Navbar />
         <main>
           <section className="border-b-2 border-border-strong py-10 lg:py-14">
@@ -116,7 +114,7 @@ export function LicensePageView() {
           </section>
 
           {/* Waitlist Reservation Form */}
-          <section className="border-b-2 border-border-strong py-12 lg:py-16">
+          <section id="waitlist" className="scroll-mt-20 border-b-2 border-border-strong py-12 lg:py-16">
             <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
               <WaitlistForm defaultPlanInterest="license_early_bird" />
             </div>
@@ -129,6 +127,5 @@ export function LicensePageView() {
           />
         </main>
       </div>
-    </LenisProvider>
   )
 }

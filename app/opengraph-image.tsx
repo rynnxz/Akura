@@ -1,7 +1,8 @@
 import { ImageResponse } from 'next/og'
-import { brandConfig } from '@/config/brand'
+import { BRAND_NAME, SITE_DOMAIN, APP_VERSION } from '@/lib/site-config'
+import { pricingConfig, getProPeriodSummary, formatIDR } from '@/content/pricing'
 
-export const alt = `${brandConfig.productName} - Kasir yang Tetap Jalan Walau WiFi Warkop Mati`
+export const alt = `${BRAND_NAME} - Kasir Offline-First untuk UMKM Indonesia`
 export const size = {
   width: 1200,
   height: 630,
@@ -9,6 +10,15 @@ export const size = {
 export const contentType = 'image/png'
 
 export default function OpenGraphImage() {
+  const freePrice = formatIDR(pricingConfig.tiers.free.priceIDR)
+  const proYearly = getProPeriodSummary('yearly')
+  const licenseTier = pricingConfig.tiers.license
+  const licensePrice = formatIDR(
+    licenseTier.earlyBird.enabled
+      ? licenseTier.earlyBird.priceIDR
+      : licenseTier.regularPriceIDR
+  )
+
   return new ImageResponse(
     (
       <div
@@ -44,10 +54,10 @@ export default function OpenGraphImage() {
                 fontWeight: 800,
               }}
             >
-              {brandConfig.productName}
+              {BRAND_NAME}
             </span>
             <span style={{ fontSize: '24px', color: '#484351', fontWeight: 700 }}>
-              v{brandConfig.download.version} • {brandConfig.domain}
+              v{APP_VERSION} • {SITE_DOMAIN}
             </span>
           </div>
           <span
@@ -67,7 +77,7 @@ export default function OpenGraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div
             style={{
-              fontSize: '64px',
+              fontSize: '62px',
               fontWeight: 800,
               lineHeight: 1.08,
               color: '#1D1925',
@@ -98,11 +108,11 @@ export default function OpenGraphImage() {
             fontWeight: 800,
           }}
         >
-          <span>Free: Rp0 Selamanya</span>
+          <span>Free: {freePrice} Selamanya</span>
           <span style={{ backgroundColor: '#E9DDFF', padding: '4px 12px' }}>
-            Pro: Mulai Rp37.500/bln
+            Pro: Mulai {proYearly.formattedMonthlyEquivalent}/bln
           </span>
-          <span>Lisensi Sekali Bayar: Rp449.000</span>
+          <span>Lisensi Sekali Bayar: {licensePrice}</span>
         </div>
       </div>
     ),

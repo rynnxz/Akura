@@ -1,6 +1,12 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react'
 import { siteId, type TranslationKey } from '@/content/site.id'
 import { siteEn } from '@/content/site.en'
 import type { BilingualText, LocaleCode } from '@/content/pricing'
@@ -19,29 +25,49 @@ const dictionaries: Record<LocaleCode, Record<TranslationKey, string>> = {
   en: siteEn,
 }
 
+const LANGUAGE_EVENT = 'akura-language-change'
+
+function subscribeLanguage(callback: () => void) {
+  window.addEventListener('storage', callback)
+  window.addEventListener(LANGUAGE_EVENT, callback)
+  return () => {
+    window.removeEventListener('storage', callback)
+    window.removeEventListener(LANGUAGE_EVENT, callback)
+  }
+}
+
+function getLanguageSnapshot(): LocaleCode {
+  try {
+    const saved = localStorage.getItem('language')
+    return saved === 'en' ? 'en' : 'id'
+  } catch {
+    return 'id'
+  }
+}
+
+function getLanguageServerSnapshot(): LocaleCode {
+  return 'id'
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<LocaleCode>('id')
+  const language = useSyncExternalStore(
+    subscribeLanguage,
+    getLanguageSnapshot,
+    getLanguageServerSnapshot
+  )
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('language') as LocaleCode | null
-      if (saved === 'id' || saved === 'en') {
-        setLanguageState(saved)
-        document.documentElement.lang = saved
-      }
-    } catch {
-      // Ignore storage access errors in restricted webviews
-    }
-  }, [])
+    document.documentElement.lang = language
+  }, [language])
 
   const setLanguage = (lang: LocaleCode) => {
-    setLanguageState(lang)
     try {
       localStorage.setItem('language', lang)
-      document.documentElement.lang = lang
     } catch {
       // Ignore storage access errors
     }
+    document.documentElement.lang = lang
+    window.dispatchEvent(new Event(LANGUAGE_EVENT))
   }
 
   const t = (key: TranslationKey): string => {

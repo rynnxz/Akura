@@ -2,17 +2,27 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { brandConfig } from '../config/brand.ts'
+import { useCasePages } from '../content/use-cases.ts'
+import { blogPosts } from '../content/blog.ts'
 
 const rootDir = process.cwd()
 
 const validRoutes = new Set([
   '/',
+  '/fitur',
   '/harga',
   '/lisensi',
+  '/faq',
+  '/download',
+  '/bandingkan',
   '/rilis',
   '/changelog',
+  '/blog',
   '/privacy',
   '/terms',
+  ...useCasePages.map((uc) => `/untuk/${uc.slug}`),
+  ...blogPosts.map((post) => `/blog/${post.slug}`),
 ])
 
 const validLandingAnchors = new Set([
@@ -22,6 +32,7 @@ const validLandingAnchors = new Set([
   '#harga',
   '#download',
   '#waitlist',
+  '#tentang',
   '#faq',
 ])
 
@@ -54,21 +65,35 @@ function contrastRatio(hex1: string, hex2: string): number {
   return (lighter + 0.05) / (darker + 0.05)
 }
 
-test('all required pages, SEO routes, and API endpoints exist', () => {
+test('all required pages, SEO/GEO routes, and API endpoints exist', () => {
   const requiredFiles = [
     'app/page.tsx',
     'app/layout.tsx',
     'app/not-found.tsx',
+    'app/fitur/page.tsx',
     'app/harga/page.tsx',
     'app/lisensi/page.tsx',
+    'app/faq/page.tsx',
+    'app/download/page.tsx',
+    'app/bandingkan/page.tsx',
+    'app/untuk/[slug]/page.tsx',
+    'app/blog/page.tsx',
+    'app/blog/[slug]/page.tsx',
     'app/rilis/page.tsx',
     'app/changelog/page.tsx',
     'app/privacy/page.tsx',
     'app/terms/page.tsx',
     'app/sitemap.ts',
     'app/robots.ts',
+    'app/manifest.ts',
     'app/opengraph-image.tsx',
     'app/api/waitlist/route.ts',
+    'lib/site-config.ts',
+    'lib/seo.ts',
+    'components/seo/json-ld.tsx',
+    'components/seo/breadcrumbs.tsx',
+    'public/llms.txt',
+    'public/llms-full.txt',
     'public/logo-akura.png',
     'public/favicon.png',
   ]
@@ -79,12 +104,47 @@ test('all required pages, SEO routes, and API endpoints exist', () => {
   }
 })
 
+test('GEO llms.txt and llms-full.txt stay consistent with brandConfig', () => {
+  for (const relPath of ['public/llms.txt', 'public/llms-full.txt']) {
+    const content = fs.readFileSync(path.join(rootDir, relPath), 'utf8')
+    assert.ok(content.includes(brandConfig.productName), `${relPath} must mention ${brandConfig.productName}`)
+    assert.ok(content.includes(brandConfig.siteUrl), `${relPath} must mention ${brandConfig.siteUrl}`)
+    assert.ok(content.includes(brandConfig.download.apkUrl), `${relPath} must include APK download URL`)
+    assert.ok(!content.includes('\u2014'), `${relPath} must not contain em-dash`)
+  }
+})
+
+test('all use-case and blog titles/descriptions stay within SEO length targets', () => {
+  const suffixLen = ` | ${brandConfig.productName}`.length
+  for (const uc of useCasePages) {
+    assert.ok(
+      uc.seoTitle.length + suffixLen <= 60,
+      `Use-case title too long (${uc.seoTitle.length + suffixLen} > 60): ${uc.slug}`
+    )
+    assert.ok(
+      uc.seoDescription.length <= 155,
+      `Use-case description too long (${uc.seoDescription.length} > 155): ${uc.slug}`
+    )
+  }
+  for (const post of blogPosts) {
+    assert.ok(
+      post.seoTitle.length + suffixLen <= 60,
+      `Blog title too long (${post.seoTitle.length + suffixLen} > 60): ${post.slug}`
+    )
+    assert.ok(
+      post.seoDescription.length <= 155,
+      `Blog description too long (${post.seoDescription.length} > 155): ${post.slug}`
+    )
+  }
+})
+
 test('all internal links and landing anchors resolve to existing pages and section IDs', () => {
   const files = [
     ...walkFiles(path.join(rootDir, 'app')),
     ...walkFiles(path.join(rootDir, 'components', 'akura')),
     ...walkFiles(path.join(rootDir, 'components', 'scenes')),
     ...walkFiles(path.join(rootDir, 'components', 'app-preview')),
+    ...walkFiles(path.join(rootDir, 'components', 'seo')),
   ]
 
   const hrefRegex = /href=["']([^"']+)["']/g

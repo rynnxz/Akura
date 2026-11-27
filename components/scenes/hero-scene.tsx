@@ -22,32 +22,22 @@ export function HeroScene() {
     if (mq.matches) return
 
     let reverted = false
+    let initialized = false
     let cleanupFn: (() => void) | undefined
 
-    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
-      ([{ default: gsap }, { ScrollTrigger }]) => {
-        if (reverted || !sectionRef.current) return
-        gsap.registerPlugin(ScrollTrigger)
+    const initParallax = () => {
+      if (reverted || initialized || !sectionRef.current) return
+      initialized = true
 
-        const ctx = gsap.context(() => {
-          if (phoneRef.current && sectionRef.current) {
-            gsap.to(phoneRef.current, {
-              yPercent: -5,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top top',
-                end: 'bottom top',
-                scrub: true,
-              },
-            })
-          }
-          if (receiptRef.current && sectionRef.current) {
-            gsap.fromTo(
-              receiptRef.current,
-              { y: -8 },
-              {
-                y: 18,
+      Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
+        ([{ default: gsap }, { ScrollTrigger }]) => {
+          if (reverted || !sectionRef.current) return
+          gsap.registerPlugin(ScrollTrigger)
+
+          const ctx = gsap.context(() => {
+            if (phoneRef.current && sectionRef.current) {
+              gsap.to(phoneRef.current, {
+                yPercent: -5,
                 ease: 'none',
                 scrollTrigger: {
                   trigger: sectionRef.current,
@@ -55,17 +45,49 @@ export function HeroScene() {
                   end: 'bottom top',
                   scrub: true,
                 },
-              }
-            )
-          }
-        }, sectionRef)
+              })
+            }
+            if (receiptRef.current && sectionRef.current) {
+              gsap.fromTo(
+                receiptRef.current,
+                { y: -8 },
+                {
+                  y: 18,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true,
+                  },
+                }
+              )
+            }
+          }, sectionRef)
 
-        cleanupFn = () => ctx.revert()
-      }
-    )
+          cleanupFn = () => ctx.revert()
+        }
+      )
+    }
+
+    const idleWin = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+    let idleId: number | undefined
+    let timerId: number | undefined
+    if (typeof idleWin.requestIdleCallback === 'function') {
+      idleId = idleWin.requestIdleCallback(initParallax, { timeout: 2000 })
+    } else {
+      timerId = window.setTimeout(initParallax, 1000)
+    }
 
     return () => {
       reverted = true
+      if (idleId !== undefined && typeof idleWin.cancelIdleCallback === 'function') {
+        idleWin.cancelIdleCallback(idleId)
+      }
+      if (timerId !== undefined) window.clearTimeout(timerId)
       cleanupFn?.()
     }
   }, [])

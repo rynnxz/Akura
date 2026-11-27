@@ -7,5 +7,7 @@
     if (meta) {
       meta.setAttribute('content', theme)
     }
-  } catch (e) {}
+  } catch (e) {
+    void e
+  }
 })()

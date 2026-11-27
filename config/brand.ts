@@ -29,6 +29,9 @@ export interface BrandConfig {
     whatsappUrl: string
     instagramHandle: string
     instagramUrl: string
+    // TODO(user): Isi URL profil LinkedIn & GitHub resmi setelah akun dipublikasikan
+    linkedinUrl: string | null
+    githubUrl: string | null
     supportEmail: string
   }
   download: {
@@ -96,6 +99,9 @@ export const brandConfig: BrandConfig = {
     whatsappUrl: 'https://wa.me/6283803375030',
     instagramHandle: '@pakeakura',
     instagramUrl: 'https://instagram.com/pakeakura',
+    // TODO(user): Isi URL resmi LinkedIn & GitHub organisasi agar otomatis masuk JSON-LD sameAs dan footer
+    linkedinUrl: null,
+    githubUrl: null,
     supportEmail: 'contact@akura.my.id',
   },
   download: {

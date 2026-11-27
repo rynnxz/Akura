@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type ReactNode } from 'react'
+import Image from 'next/image'
 
 interface DeviceMediaProps {
   videoSrc?: string
@@ -69,13 +70,12 @@ export function DeviceMedia({
 
   if (imageSrc) {
     return (
-      <img
+      <Image
         src={imageSrc}
         alt={alt}
         width={width}
         height={height}
-        loading={priority ? undefined : 'lazy'}
-        fetchPriority={priority ? 'high' : undefined}
+        priority={priority}
         className={`block h-auto w-full object-cover ${className}`}
       />
     )

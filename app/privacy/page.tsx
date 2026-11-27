@@ -1,30 +1,28 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowLeft, AlertCircle } from 'lucide-react'
+import { AlertCircle } from 'lucide-react'
 import { Navbar } from '@/components/akura/navbar'
 import { Footer } from '@/components/akura/footer'
+import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { brandConfig } from '@/config/brand'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Kebijakan Privasi (Privacy Policy)',
-  description: `Kebijakan Privasi ${brandConfig.productName}: bagaimana data transaksi lokal, cadangan file ${brandConfig.backupExtension}, dan backup Google Drive pribadi Anda dikelola.`,
-  alternates: {
-    canonical: '/privacy',
-  },
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Kebijakan Privasi',
+  description: `Kebijakan Privasi ${brandConfig.productName}: cara data transaksi lokal, cadangan file ${brandConfig.backupExtension}, dan backup Google Drive pribadi Anda dikelola.`,
+  path: '/privacy',
+})
 
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <Link
-          href="/"
-          className="inline-flex min-h-10 items-center gap-2 text-xs font-bold text-primary hover:underline"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          <span>Kembali ke Beranda</span>
-        </Link>
+        <Breadcrumbs
+          items={[
+            { name: 'Beranda', path: '/' },
+            { name: 'Kebijakan Privasi', path: '/privacy' },
+          ]}
+        />
 
         <div className="mt-4 flex items-start gap-2.5 border-2 border-border-strong bg-secondary/70 p-4 text-xs text-muted-foreground">
           <AlertCircle className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />

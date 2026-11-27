@@ -25,14 +25,52 @@ const nextConfig = {
           },
         ],
       },
+      {
+        source: '/screens/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/menu/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/:file(logo-akura\\.png|favicon\\.png|akura-light\\.png|akura-dark\\.png)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
     ]
   },
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.akura.my.id',
+          },
+        ],
+        destination: 'https://akura.my.id/:path*',
+        permanent: true,
+      },
+      {
         source: '/changelog',
         destination: '/rilis',
-        permanent: false,
+        permanent: true,
       },
     ]
   },

@@ -1,40 +1,15 @@
-'use client'
+import type { Metadata } from 'next'
+import { NotFoundView } from '@/components/akura/not-found-view'
 
-import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
-import { Navbar } from '@/components/akura/navbar'
-import { Footer } from '@/components/akura/footer'
-import { useLanguage } from '@/lib/language-context'
+export const metadata: Metadata = {
+  title: 'Halaman Tidak Ditemukan (404)',
+  description: 'Halaman yang Anda cari tidak tersedia atau sudah dipindahkan.',
+  robots: {
+    index: false,
+    follow: false,
+  },
+}
 
 export default function NotFound() {
-  const { t } = useLanguage()
-
-  return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <Navbar />
-      <main className="mx-auto flex max-w-lg flex-1 items-center px-4 py-16">
-        <div className="receipt-surface w-full rounded-xl p-8 text-center">
-          <p className="font-tabular text-xs font-bold uppercase tracking-wider text-primary">
-            {t('notFound.code')}
-          </p>
-          <h1 className="mt-3 text-2xl font-extrabold text-foreground">
-            {t('notFound.title')}
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t('notFound.desc')}
-          </p>
-          <div className="receipt-perforation mt-6 pt-5">
-            <Link
-              href="/"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              <span>{t('notFound.backBtn')}</span>
-            </Link>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
-  )
+  return <NotFoundView />
 }

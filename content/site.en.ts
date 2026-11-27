@@ -1,9 +1,12 @@
 import type { TranslationKey } from './site.id.ts'
 
 export const siteEn: Record<TranslationKey, string> = {
-  // Navigation & Header (3 links + language + CTA)
+  // Navigation & Header
+  'nav.features': 'Features',
   'nav.pricing': 'Pricing',
   'nav.license': 'License',
+  'nav.blog': 'Blog',
+  'nav.faq': 'FAQ',
   'nav.releases': 'Releases',
   'nav.downloadCta': 'Download',
   'nav.menuButton': 'Menu',

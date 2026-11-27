@@ -1,37 +1,55 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { useLanguage } from '@/lib/language-context'
 
+type ThemeMode = 'light' | 'dark'
+const THEME_EVENT = 'akura-theme-change'
+
+function subscribeTheme(callback: () => void) {
+  window.addEventListener('storage', callback)
+  window.addEventListener(THEME_EVENT, callback)
+  return () => {
+    window.removeEventListener('storage', callback)
+    window.removeEventListener(THEME_EVENT, callback)
+  }
+}
+
+function getThemeSnapshot(): ThemeMode {
+  try {
+    return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
+  } catch {
+    return 'light'
+  }
+}
+
+function getThemeServerSnapshot(): ThemeMode {
+  return 'light'
+}
+
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light')
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot
+  )
   const { t } = useLanguage()
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('theme')
-      const resolved = saved === 'dark' ? 'dark' : 'light'
-      setTheme(resolved)
-      document.documentElement.classList.toggle('dark', resolved === 'dark')
-      const meta = document.querySelector('meta[name="color-scheme"]')
-      if (meta) meta.setAttribute('content', resolved)
-    } catch {
-      // Default to light
-    }
-  }, [])
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    const meta = document.querySelector('meta[name="color-scheme"]')
+    if (meta) meta.setAttribute('content', theme)
+  }, [theme])
 
   const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(nextTheme)
-    document.documentElement.classList.toggle('dark', nextTheme === 'dark')
-    const meta = document.querySelector('meta[name="color-scheme"]')
-    if (meta) meta.setAttribute('content', nextTheme)
+    const nextTheme: ThemeMode = theme === 'dark' ? 'light' : 'dark'
     try {
       localStorage.setItem('theme', nextTheme)
     } catch {
       // Ignore storage restrictions
     }
+    window.dispatchEvent(new Event(THEME_EVENT))
   }
 
   return (

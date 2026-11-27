@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { ArrowLeft, ShieldCheck } from 'lucide-react'
-import { LenisProvider } from '@/motion/lenis-provider'
 import { Navbar } from './navbar'
 import { PricingScene } from '@/components/scenes/pricing-scene'
 import { AiAssistant } from './ai-assistant'
@@ -16,8 +15,7 @@ export function PricingPageView() {
   const { t, pick } = useLanguage()
 
   return (
-    <LenisProvider>
-      <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
         <Navbar />
         <main>
           <section className="border-b-2 border-border-strong py-10 lg:py-14">
@@ -152,7 +150,7 @@ export function PricingPageView() {
           <AiAssistant />
 
           {/* Waitlist Form */}
-          <section className="border-b-2 border-border-strong py-12 lg:py-16">
+          <section id="waitlist" className="scroll-mt-20 border-b-2 border-border-strong py-12 lg:py-16">
             <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
               <WaitlistForm />
             </div>
@@ -162,6 +160,5 @@ export function PricingPageView() {
           <FaqFooterScene items={faqItems} />
         </main>
       </div>
-    </LenisProvider>
   )
 }

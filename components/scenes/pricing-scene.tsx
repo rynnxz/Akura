@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { LazyMotion, domAnimation, m } from 'motion/react'
 import {
@@ -23,24 +23,32 @@ export function PricingScene() {
   )
   const activeProSummary = getProPeriodSummary(selectedPeriod)
   const [displayProPrice, setDisplayProPrice] = useState(activeProSummary.priceIDR)
+  const latestDisplayPriceRef = useRef(activeProSummary.priceIDR)
 
   useEffect(() => {
     const target = activeProSummary.priceIDR
+    const startVal = latestDisplayPriceRef.current
+    if (startVal === target) return
+
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (mq.matches) {
-      setDisplayProPrice(target)
-      return
+      const rafImmediate = window.requestAnimationFrame(() => {
+        latestDisplayPriceRef.current = target
+        setDisplayProPrice(target)
+      })
+      return () => window.cancelAnimationFrame(rafImmediate)
     }
 
     let rafId = 0
-    const startVal = displayProPrice
     const startTime = performance.now()
     const durationMs = 240
 
     const step = (now: number) => {
       const progress = Math.min(1, (now - startTime) / durationMs)
       const eased = 1 - Math.pow(1 - progress, 3)
-      setDisplayProPrice(Math.round(startVal + (target - startVal) * eased))
+      const nextVal = Math.round(startVal + (target - startVal) * eased)
+      latestDisplayPriceRef.current = nextVal
+      setDisplayProPrice(nextVal)
       if (progress < 1) {
         rafId = window.requestAnimationFrame(step)
       }

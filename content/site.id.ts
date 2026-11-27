@@ -1,7 +1,10 @@
 export const siteId = {
-  // Navigation & Header (3 links + language + CTA)
+  // Navigation & Header
+  'nav.features': 'Fitur',
   'nav.pricing': 'Harga',
   'nav.license': 'Lisensi',
+  'nav.blog': 'Blog',
+  'nav.faq': 'FAQ',
   'nav.releases': 'Rilis',
   'nav.downloadCta': 'Download',
   'nav.menuButton': 'Menu',

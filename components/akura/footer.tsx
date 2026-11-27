@@ -6,77 +6,191 @@ import { useLanguage } from '@/lib/language-context'
 import { brandConfig, buildWhatsAppUrl } from '@/config/brand'
 
 export function Footer() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t-2 border-border-strong bg-secondary/60 py-8">
+    <footer className="border-t-2 border-border-strong bg-secondary/60 py-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <Image
-              src={brandConfig.logo.src}
-              alt={brandConfig.logo.alt}
-              width={28}
-              height={28}
-              loading="lazy"
-              className="size-7 object-contain"
-            />
-            <span className="font-display text-base font-extrabold text-foreground">
-              {brandConfig.productName}
-            </span>
-          </Link>
+        <div className="grid gap-8 md:grid-cols-12">
+          {/* Brand Identity */}
+          <div className="md:col-span-4">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <Image
+                src={brandConfig.logo.src}
+                alt={brandConfig.logo.alt}
+                width={28}
+                height={28}
+                loading="lazy"
+                className="size-7 object-contain"
+              />
+              <span className="font-display text-base font-extrabold text-foreground">
+                {brandConfig.productName}
+              </span>
+            </Link>
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-muted-foreground">
+              {language === 'en' ? brandConfig.taglineShort.en : brandConfig.taglineShort.id}.
+              Transaksi lokal di perangkat, backup file {brandConfig.backupExtension}, dan sinkronisasi ke Google Drive pribadi.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-tabular text-xs font-bold text-foreground">
+              <a
+                href={buildWhatsAppUrl(
+                  `Halo tim ${brandConfig.productName}, saya ingin bertanya soal aplikasi kasir.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-primary"
+              >
+                WA {brandConfig.contact.whatsappDisplay}
+              </a>
+              <a
+                href={`mailto:${brandConfig.contact.supportEmail}`}
+                className="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-primary"
+              >
+                {brandConfig.contact.supportEmail}
+              </a>
+              <a
+                href={brandConfig.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-primary"
+              >
+                Instagram {brandConfig.contact.instagramHandle}
+              </a>
+              {brandConfig.contact.linkedinUrl && (
+                <a
+                  href={brandConfig.contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-primary"
+                >
+                  LinkedIn
+                </a>
+              )}
+              {brandConfig.contact.githubUrl && (
+                <a
+                  href={brandConfig.contact.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-primary"
+                >
+                  GitHub
+                </a>
+              )}
+            </div>
+          </div>
 
-          <nav
-            aria-label="Footer Navigation"
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-extrabold text-foreground"
-          >
-            <Link href="/harga" className="inline-flex min-h-11 items-center hover:text-primary">
-              /harga
-            </Link>
-            <Link href="/lisensi" className="inline-flex min-h-11 items-center hover:text-primary">
-              /lisensi
-            </Link>
-            <Link href="/rilis" className="inline-flex min-h-11 items-center hover:text-primary">
-              /rilis
-            </Link>
-            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-primary">
-              /privacy
-            </Link>
-            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-primary">
-              /terms
-            </Link>
+          {/* Product Links */}
+          <nav aria-label="Navigasi Produk" className="md:col-span-3">
+            <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-foreground">
+              Produk
+            </h3>
+            <ul className="mt-3 space-y-1 text-xs font-bold text-muted-foreground">
+              <li>
+                <Link href="/fitur" className="inline-flex min-h-9 items-center hover:text-primary">
+                  Fitur Aplikasi Kasir
+                </Link>
+              </li>
+              <li>
+                <Link href="/harga" className="inline-flex min-h-9 items-center hover:text-primary">
+                  Harga Paket &amp; Token AI
+                </Link>
+              </li>
+              <li>
+                <Link href="/lisensi" className="inline-flex min-h-9 items-center hover:text-primary">
+                  Lisensi Sekali Bayar
+                </Link>
+              </li>
+              <li>
+                <Link href="/bandingkan" className="inline-flex min-h-9 items-center hover:text-primary">
+                  Bandingkan Kasir Offline vs Online
+                </Link>
+              </li>
+              <li>
+                <Link href="/download" className="inline-flex min-h-9 items-center hover:text-primary">
+                  Download APK Android
+                </Link>
+              </li>
+              <li>
+                <Link href="/rilis" className="inline-flex min-h-9 items-center hover:text-primary">
+                  Catatan Rilis v{brandConfig.download.version}
+                </Link>
+              </li>
+            </ul>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-tabular text-xs font-bold text-foreground">
-            <a
-              href={buildWhatsAppUrl(
-                `Halo tim ${brandConfig.productName}, saya ingin bertanya soal aplikasi kasir.`
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-primary"
-            >
-              WA {brandConfig.contact.whatsappDisplay}
-            </a>
-            <a
-              href={`mailto:${brandConfig.contact.supportEmail}`}
-              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-primary"
-            >
-              {brandConfig.contact.supportEmail}
-            </a>
-            <a
-              href={brandConfig.contact.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-primary"
-            >
-              {brandConfig.contact.instagramHandle}
-            </a>
-          </div>
+          {/* Use-Case Links */}
+          <nav aria-label="Untuk Jenis Usaha" className="md:col-span-3">
+            <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-foreground">
+              Untuk Usaha UMKM
+            </h3>
+            <ul className="mt-3 space-y-1 text-xs font-bold text-muted-foreground">
+              <li>
+                <Link
+                  href="/untuk/warung-kelontong"
+                  className="inline-flex min-h-9 items-center hover:text-primary"
+                >
+                  Kasir Warung Kelontong
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/untuk/warkop"
+                  className="inline-flex min-h-9 items-center hover:text-primary"
+                >
+                  Kasir Warkop &amp; Kedai Kopi
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/untuk/pedagang-kaki-lima"
+                  className="inline-flex min-h-9 items-center hover:text-primary"
+                >
+                  Kasir Pedagang Kaki Lima &amp; Starling
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/untuk/mahasiswa-wirausaha"
+                  className="inline-flex min-h-9 items-center hover:text-primary"
+                >
+                  Kasir Mahasiswa Wirausaha
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          {/* Resources & Legal */}
+          <nav aria-label="Panduan dan Legal" className="md:col-span-2">
+            <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-foreground">
+              Panduan &amp; Legal
+            </h3>
+            <ul className="mt-3 space-y-1 text-xs font-bold text-muted-foreground">
+              <li>
+                <Link href="/blog" className="inline-flex min-h-9 items-center hover:text-primary">
+                  Blog Panduan UMKM
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="inline-flex min-h-9 items-center hover:text-primary">
+                  Tanya Jawab (FAQ)
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="inline-flex min-h-9 items-center hover:text-primary">
+                  Kebijakan Privasi
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="inline-flex min-h-9 items-center hover:text-primary">
+                  Ketentuan Layanan
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
 
-        <p className="mt-4 border-t border-dashed border-border-strong pt-4 font-tabular text-[11px] text-muted-foreground">
+        <p className="mt-8 border-t border-dashed border-border-strong pt-4 font-tabular text-[11px] text-muted-foreground">
           © {year} {brandConfig.productName}. {t('footer.copyrightSuffix')}
         </p>
       </div>

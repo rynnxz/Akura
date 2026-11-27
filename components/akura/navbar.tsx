@@ -11,11 +11,12 @@ import { brandConfig } from '@/config/brand'
 import { track } from '@/lib/analytics'
 import type { TranslationKey } from '@/content/site.id'
 
-// Section 5: Strictly 3 links in header (Harga, Lisensi, Rilis)
 const navLinks: Array<{ labelKey: TranslationKey; href: string }> = [
-  { labelKey: 'nav.pricing', href: '/#harga' },
+  { labelKey: 'nav.features', href: '/fitur' },
+  { labelKey: 'nav.pricing', href: '/harga' },
   { labelKey: 'nav.license', href: '/lisensi' },
-  { labelKey: 'nav.releases', href: '/rilis' },
+  { labelKey: 'nav.blog', href: '/blog' },
+  { labelKey: 'nav.faq', href: '/faq' },
 ]
 
 export function Navbar() {
@@ -101,7 +102,7 @@ export function Navbar() {
           <LanguageToggle />
           <ThemeToggle />
           <Link
-            href="/#download"
+            href="/download"
             onClick={() => track('cta_click', { location: 'navbar_download' })}
             className="btn-primary-stamp inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide"
           >
@@ -158,7 +159,7 @@ export function Navbar() {
           <div className="receipt-perforation mt-3 flex flex-wrap items-center justify-between gap-3 pt-3">
             <ThemeToggle />
             <Link
-              href="/#download"
+              href="/download"
               onClick={() => {
                 setOpen(false)
                 track('cta_click', { location: 'mobile_nav_download' })

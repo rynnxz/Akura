@@ -1,0 +1,104 @@
+# AKURA POS - Referensi Lengkap Produk (llms-full.txt)
+
+Terakhir diperbarui: 2026-11-28
+Situs resmi: https://akura.my.id
+Unduh Android APK (v1.0.14, build #14, rilis 25 Juli 2026): https://download.akura.my.id/latest/akura.apk
+Kontak: WhatsApp 0838-0337-5030 | Email contact@akura.my.id | Instagram https://instagram.com/pakeakura
+
+---
+
+## 1. Definisi Singkat (Apa itu AKURA POS?)
+
+AKURA POS adalah aplikasi kasir (Point of Sale / POS) offline-first buatan Indonesia untuk UMKM seperti warung kelontong, warkop, kedai kopi independen, rumah makan kecil, pedagang kaki lima, dan mahasiswa wirausaha. Seluruh transaksi penjualan, katalog produk, manajemen stok, shift kasir, pengeluaran harian, dan laporan laba-rugi disimpan langsung di perangkat pengguna sehingga kasir tetap berjalan 100% tanpa koneksi internet. Data dapat dicadangkan ke file lokal (.akura via USB/penyimpanan perangkat) di semua paket atau ke folder "AKURA Backup" di Google Drive pribadi pengguna (izin terbatas drive.file) pada paket Pro dan Lisensi.
+
+---
+
+## 2. Platform & Ketersediaan Saat Ini
+
+- Android: Tersedia sekarang melalui file APK resmi (https://download.akura.my.id/latest/akura.apk), versi v1.0.14, mendukung Android 5.0+ (disarankan Android 8.0+).
+- Google Play Store: Segera Hadir (sedang disiapkan).
+- Desktop Windows: Daftar Tunggu (waitlist).
+- Multi-kasir dan Multi-cabang: Belum tersedia di v1.0.14 (dirancang untuk 1 perangkat kasir utama per toko; masuk pengembangan fase berikutnya).
+
+---
+
+## 3. Daftar Paket & Harga Resmi (Rupiah / IDR, Harga Bersih Tanpa Tambahan Pajak)
+
+### Paket Free (Gratis Selamanya) - Status: Tersedia
+- Harga: Rp0 selamanya, tanpa masa kedaluwarsa, tanpa kartu kredit.
+- Kuota & Fitur:
+  - Transaksi kasir lokal (offline) tanpa batas jumlah transaksi per hari.
+  - Maksimal 30 produk aktif di katalog.
+  - Buka/Tutup Shift kasir, hitung selisih kas laci, jurnal kas, dan pencatatan pengeluaran operasional.
+  - Simpan Pesanan / Open Bill (Hold Order).
+  - Split Bill mode Bagi Rata.
+  - Harga grosir bertingkat (1 tier).
+  - Scan barcode kamera HP dan scanner fisik USB/Bluetooth HID.
+  - Mutasi stok, stock opname, peringatan stok menipis.
+  - Riwayat laporan laba-rugi 30 hari terakhir di layar + Kalkulator HPP dasar.
+  - Backup & restore lokal ke file .akura (selalu aktif).
+  - 5 Token AI awal (welcome).
+- Batasan: Struk menampilkan baris footer branding aplikasi; belum termasuk impor/ekspor Excel, ekspor PDF/Excel laba-rugi, dan backup otomatis Google Drive.
+
+### Paket Pro (Prabayar, Bukan Auto-Debit) - Status: Pratinjau / Daftar Tunggu
+- Harga:
+  - 30 hari: Rp49.000
+  - 180 hari: Rp249.000 (setara Rp41.500/bulan, hemat 15%)
+  - 365 hari: Rp450.000 (setara Rp37.500/bulan, hemat 23%)
+- Fitur tambahan di atas Free:
+  - Produk tanpa batas (diuji praktis hingga 5.000 SKU).
+  - Split Bill 3 mode lengkap: Bagi Rata, Pilih Per Item, Nominal Kustom.
+  - Harga grosir bertingkat multi-tier otomatis.
+  - Impor & ekspor katalog Excel (.xlsx) / CSV hingga 5.000 produk.
+  - Riwayat laporan tanpa batas + ekspor Laba-Rugi ke PDF A4, Excel, dan CSV.
+  - Kalkulator HPP penuh dengan rekomendasi tier harga.
+  - Backup & restore otomatis ke Google Drive pribadi pengguna (scope drive.file).
+  - Struk bersih nama toko tanpa footer promosi aplikasi.
+  - Termasuk +10 Token AI setiap bulan, update fitur baru, dan dukungan WhatsApp prioritas.
+- Kebijakan downgrade aman: Saat masa aktif Pro habis, akun kembali ke aturan Free tanpa menghapus produk yang sudah tersimpan; produk di atas 30 tetap bisa dijual di kasir.
+
+### Paket Lisensi (Sekali Bayar / Versi Beku LTS) - Status: Daftar Tunggu
+- Harga: Reguler Rp599.000; Early-Bird Rp449.000 (kuota 100 toko, 30 hari); perangkat tambahan di toko yang sama Rp199.000/perangkat.
+- Yang didapat:
+  - Semua fitur kasir lokal Pro aktif selamanya di 1 perangkat.
+  - Aktivasi 100% offline menggunakan Kode Perangkat (AKR-DEV-XXXX-XXXX) dan Kode Aktivasi (AKR1...) tanpa ping server.
+  - Backup lokal (.akura) selalu aktif + backup Google Drive saat sesekali online.
+  - Struk bersih tanpa footer promosi (mencantumkan "Lisensi Resmi: Nama Toko").
+  - Patch bug data & keamanan kritis selama 12 bulan, dukungan WhatsApp 90 hari, pemindahan lisensi hingga 2 kali jika perangkat rusak, dan garansi uang kembali 14 hari.
+- Batasan Versi Beku (Tidak Termasuk):
+  - Tidak mendapat pembaruan fitur baru setelah versi LTS yang dibeli.
+  - Tidak mendapat kuota 10 Token AI bulanan gratis (bisa beli Token AI eceran saat online).
+  - Tidak termasuk sinkronisasi cloud multi-perangkat.
+
+### Add-on Token AI (Tanya AI) - Status: Pratinjau
+- Paket eceran (aktif 12 bulan sejak pembelian terakhir, berlaku di Free, Pro, maupun Lisensi saat online):
+  - 20 Token: Rp15.000 (Rp750/token)
+  - 50 Token: Rp29.000 (Rp580/token)
+  - 120 Token: Rp59.000 (~Rp492/token)
+- Kegunaan: Ringkasan performa mingguan (1 token), analisis tren & jam ramai 30 hari (2 token), rekomendasi stok kulakan (1 token), tanya jawab data toko (1 token). Saat offline, tersedia ringkasan statistik lokal tanpa memotong token (0 token).
+
+---
+
+## 4. Matriks Status Fitur Aktual (v1.0.14)
+
+- Tersedia penuh: Transaksi offline tanpa batas, Cold-Start Offline Login, katalog produk (30 Free / 5.000 Pro & Lisensi), Split Bill, Buka/Tutup Shift & cek selisih kas laci, jurnal kas & pengeluaran harian, harga grosir bertingkat, Simpan Pesanan / Open Bill (Hold Order), scan barcode kamera HP & USB/Bluetooth HID, mutasi stok & stock opname, impor/ekspor Excel (Pro/Lisensi), laporan laba-rugi & ekspor PDF/Excel (Pro/Lisensi), backup file .akura & Google Drive pribadi, pembayaran Tunai & QRIS Statis toko (0% potongan, verifikasi manual kasir).
+- Tersedia sebagian:
+  - Cetak struk 58mm/80mm: Pratinjau struk, kirim WhatsApp/PDF, dan cetak via dialog cetak sistem OS sudah aktif. Cetak langsung satu klik via raw socket Bluetooth ESC/POS sedang disiapkan menuju rilis LTS.
+  - Kalkulator HPP: Hitung modal per unit dan rekomendasi harga jual/grosir sudah aktif; simpan daftar resep bahan permanen masuk roadmap.
+- Belum tersedia (Roadmap): Multi-kasir, multi-cabang, QRIS Dinamis otomatis (webhook), CRM / manajemen kasbon piutang jangka panjang, dan layar dapur (KDS).
+
+---
+
+## 5. Ringkasan Tanya Jawab Inti
+
+T: Kalau WiFi mati total, apakah kasir AKURA POS tetap jalan?
+J: Ya, 100% tetap jalan. Transaksi, hitung kembalian, Split Bill, stok, dan shift disimpan langsung di memori perangkat tanpa butuh internet.
+
+T: Di mana data toko saya disimpan?
+J: Secara bawaan di penyimpanan lokal perangkat. Semua paket bisa mengekspor file cadangan .akura ke USB/perangkat lain, dan paket Pro/Lisensi mendukung backup otomatis ke akun Google Drive milik pengguna sendiri.
+
+T: Bagaimana jika masa aktif Pro berakhir?
+J: Akun otomatis kembali ke aturan Free tanpa mengunci kasir dan tanpa menghapus produk yang sudah dibuat. Produk di atas 30 tetap bisa dijual di layar kasir.
+
+T: Apakah AKURA POS cocok untuk toko dengan banyak cabang saat ini?
+J: Belum. Saat ini AKURA POS dirancang untuk usaha dengan 1 perangkat kasir utama per toko. Jika membutuhkan sinkronisasi banyak cabang secara real-time sekarang juga, disarankan memilih sistem kasir cloud multi-cabang terlebih dahulu.

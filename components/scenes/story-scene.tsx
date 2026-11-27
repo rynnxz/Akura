@@ -23,60 +23,84 @@ export function StoryScene() {
 
   useEffect(() => {
     const container = pinWrapRef.current
+    const section = sceneRef.current
     const beats = beatRefs.current.filter((b): b is HTMLElement => b !== null)
-    if (!container || beats.length === 0) return
+    if (!container || !section || beats.length === 0) return
 
     let reverted = false
+    let initialized = false
     let cleanupFn: (() => void) | undefined
 
-    Promise.all([
-      import('gsap'),
-      import('gsap/ScrollTrigger'),
-      import('@/motion/story-timeline'),
-    ]).then(([{ default: gsap }, { ScrollTrigger }, { buildDesktopStoryTimeline }]) => {
-      if (reverted) return
-      gsap.registerPlugin(ScrollTrigger)
+    const initStory = () => {
+      if (reverted || initialized) return
+      initialized = true
 
-      const mm = gsap.matchMedia()
+      Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+        import('@/motion/story-timeline'),
+      ]).then(([{ default: gsap }, { ScrollTrigger }, { buildDesktopStoryTimeline }]) => {
+        if (reverted) return
+        gsap.registerPlugin(ScrollTrigger)
 
-      // 1. Desktop (>= 900px, motion allowed): ScrollTrigger pin + scrub (150vh <= 300vh)
-      mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
-        const tl = buildDesktopStoryTimeline(container, beats, {
-          onBeatChange: (idx) => setActiveBeat(idx),
-          onStoryComplete: handleStoryComplete,
+        const mm = gsap.matchMedia()
+
+        // 1. Desktop (>= 900px, motion allowed): ScrollTrigger pin + scrub (150vh <= 300vh)
+        mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+          const tl = buildDesktopStoryTimeline(container, beats, {
+            onBeatChange: (idx) => setActiveBeat(idx),
+            onStoryComplete: handleStoryComplete,
+          })
+
+          return () => {
+            tl.scrollTrigger?.kill()
+            tl.kill()
+          }
         })
 
-        return () => {
-          tl.scrollTrigger?.kill()
-          tl.kill()
-        }
+        // 2. Mobile (< 900px, motion allowed): NO pin! Phone is CSS sticky, beats trigger state on scroll
+        mm.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => {
+          const triggers = beats.map((beatEl, idx) =>
+            ScrollTrigger.create({
+              trigger: beatEl,
+              start: 'top 62%',
+              end: 'bottom 38%',
+              onEnter: () => {
+                setActiveBeat(idx)
+                if (idx === beats.length - 1) handleStoryComplete()
+              },
+              onEnterBack: () => setActiveBeat(idx),
+            })
+          )
+
+          return () => {
+            triggers.forEach((tr) => tr.kill())
+          }
+        })
+
+        cleanupFn = () => mm.revert()
       })
+    }
 
-      // 2. Mobile (< 900px, motion allowed): NO pin! Phone is CSS sticky, beats trigger state on scroll
-      mm.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => {
-        const triggers = beats.map((beatEl, idx) =>
-          ScrollTrigger.create({
-            trigger: beatEl,
-            start: 'top 62%',
-            end: 'bottom 38%',
-            onEnter: () => {
-              setActiveBeat(idx)
-              if (idx === beats.length - 1) handleStoryComplete()
-            },
-            onEnterBack: () => setActiveBeat(idx),
-          })
-        )
-
-        return () => {
-          triggers.forEach((tr) => tr.kill())
-        }
-      })
-
-      cleanupFn = () => mm.revert()
-    })
+    let observer: IntersectionObserver | undefined
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer?.disconnect()
+            initStory()
+          }
+        },
+        { rootMargin: '320px 0px' }
+      )
+      observer.observe(section)
+    } else {
+      initStory()
+    }
 
     return () => {
       reverted = true
+      observer?.disconnect()
       cleanupFn?.()
     }
   }, [])
@@ -123,7 +147,7 @@ export function StoryScene() {
                   className={`cursor-pointer border-l-4 pl-4 transition-opacity duration-200 ${
                     isActive
                       ? 'border-[#E9DDFF] opacity-100'
-                      : 'border-[#494152] opacity-60 hover:opacity-85'
+                      : 'border-[#494152] opacity-80 hover:opacity-95'
                   }`}
                 >
                   <div className="flex items-baseline gap-3">
