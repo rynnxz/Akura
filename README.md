@@ -97,7 +97,7 @@ Buka `config/brand.ts`:
 ## Menjalankan di Lokal, Testing & Build
 
 ```bash
-# 1. Install dependensi (bisa pakai npm atau pnpm)
+# 1. Install dependensi
 npm install
 
 # 2. Jalankan verifikasi i18n + seluruh unit test
