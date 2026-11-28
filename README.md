@@ -1,4 +1,4 @@
-# Website Resmi AKURA POS (`akura.my.id`)
+# Website Resmi AKURA POS (`www.akura.my.id`)
 
 Landing page dan pusat informasi produk untuk **AKURA POS** — aplikasi kasir *offline-first* untuk UMKM Indonesia (warkop, kedai kopi independen, rumah makan kecil, dan toko grosir/kelontong).
 

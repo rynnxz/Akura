@@ -14,7 +14,8 @@ import {
 test('brandConfig centralizes brand identity, official logo, and contact info', () => {
   assert.equal(brandConfig.brandName, 'AKURA POS')
   assert.equal(brandConfig.productName, 'AKURA POS')
-  assert.equal(brandConfig.domain, 'akura.my.id')
+  assert.equal(brandConfig.domain, 'www.akura.my.id')
+  assert.equal(brandConfig.siteUrl, 'https://www.akura.my.id')
   assert.equal(brandConfig.backupExtension, '.akura')
   assert.equal(brandConfig.license.deviceCodePrefix, 'AKR-DEV')
   assert.equal(brandConfig.license.activationPrefix, 'AKR1')

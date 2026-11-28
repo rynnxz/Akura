@@ -1,7 +1,7 @@
 # AKURA POS - Referensi Lengkap Produk (llms-full.txt)
 
 Terakhir diperbarui: 2026-11-28
-Situs resmi: https://akura.my.id
+Situs resmi: https://www.akura.my.id
 Unduh Android APK (v1.0.14, build #14, rilis 25 Juli 2026): https://download.akura.my.id/latest/akura.apk
 Kontak: WhatsApp 0838-0337-5030 | Email contact@akura.my.id | Instagram https://instagram.com/pakeakura
 

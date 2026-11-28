@@ -61,10 +61,10 @@ const nextConfig = {
         has: [
           {
             type: 'host',
-            value: 'www.akura.my.id',
+            value: 'akura.my.id',
           },
         ],
-        destination: 'https://akura.my.id/:path*',
+        destination: 'https://www.akura.my.id/:path*',
         permanent: true,
       },
       {

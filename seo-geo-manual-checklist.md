@@ -1,4 +1,4 @@
-# Checklist Manual SEO + GEO: `akura.my.id`
+# Checklist Manual SEO + GEO: `www.akura.my.id`
 
 Hal-hal di bawah ini **tidak bisa dijalankan otomatis oleh agen** karena membutuhkan akses akun pemilik domain, verifikasi pihak ketiga, atau pengumpulan data nyata di lapangan. Kerjakan secara bertahap setelah perubahan kode di-deploy ke produksi Vercel.
 
@@ -7,30 +7,30 @@ Hal-hal di bawah ini **tidak bisa dijalankan otomatis oleh agen** karena membutu
 ## 1. Daftarkan & Verifikasi Search Console (Hari 1 Setelah Deploy)
 
 ### A. Google Search Console (GSC)
-1. Buka [Google Search Console](https://search.google.com/search-console) dan tambah properti tipe **Domain** untuk `akura.my.id`.
+1. Buka [Google Search Console](https://search.google.com/search-console) dan tambah properti tipe **Domain** untuk `akura.my.id` (mencakup `www.akura.my.id` dan apex).
 2. Verifikasi kepemilikan domain dengan menambahkan record TXT di DNS registrar/Vercel DNS.
-3. Setelah terverifikasi, buka menu **Sitemaps** dan submit URL: `https://akura.my.id/sitemap.xml`.
+3. Setelah terverifikasi, buka menu **Sitemaps** dan submit URL: `https://www.akura.my.id/sitemap.xml`.
 4. Buka **URL Inspection** lalu klik **Request Indexing** untuk halaman prioritas:
-   - `https://akura.my.id/`
-   - `https://akura.my.id/fitur`
-   - `https://akura.my.id/harga`
-   - `https://akura.my.id/lisensi`
-   - `https://akura.my.id/download`
-   - `https://akura.my.id/bandingkan`
-   - `https://akura.my.id/faq`
-   - `https://akura.my.id/untuk/warung-kelontong`
-   - `https://akura.my.id/untuk/warkop`
-5. Pastikan domain `www.akura.my.id` juga diarahkan ke Vercel di pengaturan Domain agar redirect permanen `www.akura.my.id -> https://akura.my.id` berjalan di produksi.
+   - `https://www.akura.my.id/`
+   - `https://www.akura.my.id/fitur`
+   - `https://www.akura.my.id/harga`
+   - `https://www.akura.my.id/lisensi`
+   - `https://www.akura.my.id/download`
+   - `https://www.akura.my.id/bandingkan`
+   - `https://www.akura.my.id/faq`
+   - `https://www.akura.my.id/untuk/warung-kelontong`
+   - `https://www.akura.my.id/untuk/warkop`
+5. Pastikan domain `www.akura.my.id` diset sebagai domain utama (Production) di Vercel dan `akura.my.id` melakukan redirect permanen `akura.my.id -> https://www.akura.my.id` di produksi.
 
 ### B. Bing Webmaster Tools (Penting untuk ChatGPT Search & Copilot)
 1. Buka [Bing Webmaster Tools](https://www.bing.com/webmasters).
 2. Pilih opsi **Import from Google Search Console** (paling cepat) atau verifikasi DNS manual.
-3. Submit sitemap `https://akura.my.id/sitemap.xml`.
+3. Submit sitemap `https://www.akura.my.id/sitemap.xml`.
 4. Bing merupakan salah satu sumber indeks pencarian web utama untuk ChatGPT Search dan Microsoft Copilot, sehingga langkah ini berdampak langsung pada keterkutipan GEO.
 
 ### C. Validasi Rich Results & Social Preview Online
 1. Uji halaman `/`, `/harga`, `/faq`, dan salah satu artikel `/blog/...` di [Google Rich Results Test](https://search.google.com/test/rich-results) untuk memastikan `SoftwareApplication`, `FAQPage`, `BreadcrumbList`, dan `BlogPosting` terbaca tanpa error.
-2. Uji tautan `https://akura.my.id/`, `/harga`, `/fitur`, dan `/download` dengan mengirimkannya ke chat pribadi WhatsApp atau melalui [OpenGraph Preview](https://www.opengraph.xyz/) untuk memastikan gambar OG 1200x630 dan judul unik tiap halaman tampil bersih.
+2. Uji tautan `https://www.akura.my.id/`, `/harga`, `/fitur`, dan `/download` dengan mengirimkannya ke chat pribadi WhatsApp atau melalui [OpenGraph Preview](https://www.opengraph.xyz/) untuk memastikan gambar OG 1200x630 dan judul unik tiap halaman tampil bersih.
 
 ---
 
@@ -59,10 +59,10 @@ Item berikut sengaja dibiarkan `null`/placeholder agar tidak ada data karangan:
 
 Mesin AI (ChatGPT, Gemini, Perplexity, Claude) cenderung mengutip produk yang disebut secara konsisten di banyak sumber tepercaya di luar situsnya sendiri:
 
-- [ ] **Seragamkan profil resmi:** Buat/rapikan akun Instagram (`@pakeakura`), LinkedIn Page, dan GitHub Organization memakai nama, deskripsi singkat 1 kalimat, dan tautan `https://akura.my.id` yang identik.
-- [ ] **Backlink kampus & komunitas wirausaha:** Daftarkan profil usaha/produk AKURA di situs program kewirausahaan kampus (PWBI, inkubator bisnis, HIMA, UKM kewirausahaan) atau berita kegiatan mahasiswa dengan tautan balik ke `https://akura.my.id`.
+- [ ] **Seragamkan profil resmi:** Buat/rapikan akun Instagram (`@pakeakura`), LinkedIn Page, dan GitHub Organization memakai nama, deskripsi singkat 1 kalimat, dan tautan `https://www.akura.my.id` yang identik.
+- [ ] **Backlink kampus & komunitas wirausaha:** Daftarkan profil usaha/produk AKURA di situs program kewirausahaan kampus (PWBI, inkubator bisnis, HIMA, UKM kewirausahaan) atau berita kegiatan mahasiswa dengan tautan balik ke `https://www.akura.my.id`.
 - [ ] **Komunitas UMKM & direktori produk:** Bagikan panduan bermanfaat (bukan spam promosi) di grup Facebook/Telegram/WhatsApp pemilik warung kelontong, warkop, dan UMKM Indonesia; submit ke direktori SaaS/produk Indonesia serta Product Hunt / Indie Hackers / komunitas developer Indonesia.
-- [ ] **Artikel tamu / media lokal:** Tawarkan tulisan edukasi praktis (mis. cara hitung HPP warung atau tips kasir saat WiFi mati) ke blog UMKM, media kampus, atau kanal Medium/Substack dengan atribusi ke `akura.my.id`.
+- [ ] **Artikel tamu / media lokal:** Tawarkan tulisan edukasi praktis (mis. cara hitung HPP warung atau tips kasir saat WiFi mati) ke blog UMKM, media kampus, atau kanal Medium/Substack dengan atribusi ke `www.akura.my.id`.
 
 ---
 

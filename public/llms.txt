@@ -3,38 +3,38 @@
 > Aplikasi kasir (POS) offline-first untuk UMKM Indonesia (warung kelontong, warkop, kedai kopi kecil, pedagang kaki lima, dan mahasiswa wirausaha). Semua transaksi kasir, stok barang, scan barcode, shift kasir, dan laporan laba-rugi tersimpan langsung di perangkat tanpa internet, dengan cadangan ke file lokal (.akura) dan Google Drive milik pemilik toko sendiri.
 
 ## Fakta Singkat
-- Situs resmi: https://akura.my.id
+- Situs resmi: https://www.akura.my.id
 - Unduh Android APK (v1.0.14): https://download.akura.my.id/latest/akura.apk
 - Syarat perangkat: Android 5.0+ (disarankan Android 8.0+). Google Play Store: Segera Hadir. Windows: Daftar Tunggu.
 - Paket: Free (Rp0 selamanya, maks 30 produk, transaksi offline tanpa batas), Pro Prabayar (Rp49.000/30 hari, Rp249.000/180 hari, Rp450.000/365 hari, status pratinjau), Lisensi Sekali Bayar Versi Beku LTS (Rp599.000 reguler / Rp449.000 Early-Bird untuk 1 perangkat, status daftar tunggu).
 - Kontak resmi: WhatsApp 0838-0337-5030, email contact@akura.my.id, Instagram @pakeakura (https://instagram.com/pakeakura).
 
 ## Halaman Utama
-- [Beranda](https://akura.my.id/): Gambaran utama kasir offline AKURA POS, demo saklar WiFi mati, pilihan usaha, paket harga, dan unduh APK.
-- [Fitur Lengkap](https://akura.my.id/fitur): Rincian semua fitur kasir offline, stok, barcode, Split Bill, shift kasir, HPP, backup, beserta status jujur fitur yang sebagian/pratinjau/roadmap.
-- [Harga Paket & Token AI](https://akura.my.id/harga): Tabel perbandingan 15 fitur antara Free, Pro prabayar 3 periode, Lisensi sekali bayar, dan paket eceran Token AI.
-- [Lisensi Sekali Bayar](https://akura.my.id/lisensi): Penjelasan beli putus 1 perangkat Versi Beku LTS, aktivasi offline Kode Perangkat, garansi 14 hari, dan batasannya.
-- [Bandingkan Kasir Offline vs Online](https://akura.my.id/bandingkan): Perbandingan objektif kasir offline-first vs cloud, gratis vs berbayar, serta kapan AKURA cocok atau belum cocok.
-- [Download APK Android](https://akura.my.id/download): Tautan unduh resmi APK Android v1.0.14, 3 langkah instalasi, syarat HP, dan status Play Store/Windows.
-- [Tanya Jawab (FAQ)](https://akura.my.id/faq): Jawaban ringkas soal mode offline, lokasi data, backup Google Drive, downgrade Pro, printer thermal, QRIS, barcode, dan Tanya AI.
-- [Catatan Rilis](https://akura.my.id/rilis): Riwayat pembaruan AKURA POS v1.0.14 dan batasan rilis saat ini.
+- [Beranda](https://www.akura.my.id/): Gambaran utama kasir offline AKURA POS, demo saklar WiFi mati, pilihan usaha, paket harga, dan unduh APK.
+- [Fitur Lengkap](https://www.akura.my.id/fitur): Rincian semua fitur kasir offline, stok, barcode, Split Bill, shift kasir, HPP, backup, beserta status jujur fitur yang sebagian/pratinjau/roadmap.
+- [Harga Paket & Token AI](https://www.akura.my.id/harga): Tabel perbandingan 15 fitur antara Free, Pro prabayar 3 periode, Lisensi sekali bayar, dan paket eceran Token AI.
+- [Lisensi Sekali Bayar](https://www.akura.my.id/lisensi): Penjelasan beli putus 1 perangkat Versi Beku LTS, aktivasi offline Kode Perangkat, garansi 14 hari, dan batasannya.
+- [Bandingkan Kasir Offline vs Online](https://www.akura.my.id/bandingkan): Perbandingan objektif kasir offline-first vs cloud, gratis vs berbayar, serta kapan AKURA cocok atau belum cocok.
+- [Download APK Android](https://www.akura.my.id/download): Tautan unduh resmi APK Android v1.0.14, 3 langkah instalasi, syarat HP, dan status Play Store/Windows.
+- [Tanya Jawab (FAQ)](https://www.akura.my.id/faq): Jawaban ringkas soal mode offline, lokasi data, backup Google Drive, downgrade Pro, printer thermal, QRIS, barcode, dan Tanya AI.
+- [Catatan Rilis](https://www.akura.my.id/rilis): Riwayat pembaruan AKURA POS v1.0.14 dan batasan rilis saat ini.
 
 ## Halaman Jenis Usaha UMKM
-- [Kasir Warung Kelontong](https://akura.my.id/untuk/warung-kelontong): Scan barcode kamera HP/USB, harga grosir bertingkat, stock opname, dan impor 5.000 SKU Excel.
-- [Kasir Warkop & Kedai Kopi](https://akura.my.id/untuk/warkop): Open Bill meja (Simpan Pesanan), Split Bill patungan, shift kasir, dan hitung untung bersih tanpa WiFi.
-- [Kasir Pedagang Kaki Lima & Starling](https://akura.my.id/untuk/pedagang-kaki-lima): Kasir Android ringan tanpa kuota internet, gratis selamanya hingga 30 menu, struk WhatsApp.
-- [Kasir Mahasiswa Wirausaha & Bazar](https://akura.my.id/untuk/mahasiswa-wirausaha): Kasir Rp0 untuk booth bazar kampus, hitung HPP modal bahan, dan serah terima shift jaga.
+- [Kasir Warung Kelontong](https://www.akura.my.id/untuk/warung-kelontong): Scan barcode kamera HP/USB, harga grosir bertingkat, stock opname, dan impor 5.000 SKU Excel.
+- [Kasir Warkop & Kedai Kopi](https://www.akura.my.id/untuk/warkop): Open Bill meja (Simpan Pesanan), Split Bill patungan, shift kasir, dan hitung untung bersih tanpa WiFi.
+- [Kasir Pedagang Kaki Lima & Starling](https://www.akura.my.id/untuk/pedagang-kaki-lima): Kasir Android ringan tanpa kuota internet, gratis selamanya hingga 30 menu, struk WhatsApp.
+- [Kasir Mahasiswa Wirausaha & Bazar](https://www.akura.my.id/untuk/mahasiswa-wirausaha): Kasir Rp0 untuk booth bazar kampus, hitung HPP modal bahan, dan serah terima shift jaga.
 
 ## Panduan UMKM (Blog)
-- [Indeks Blog UMKM](https://akura.my.id/blog): Daftar artikel panduan kasir dan pembukuan untuk warung dan UMKM Indonesia.
-- [Cara Memilih Aplikasi Kasir untuk Warung](https://akura.my.id/blog/cara-memilih-aplikasi-kasir-untuk-warung): 5 syarat praktis sebelum memasang aplikasi POS di warung.
-- [Aplikasi Kasir Tanpa Internet untuk UMKM](https://akura.my.id/blog/aplikasi-kasir-tanpa-internet-untuk-umkm): Cara kerja kasir offline-first dan dua lapis cadangan data yang aman.
-- [Cara Hitung HPP untuk UMKM Warung & Kopi](https://akura.my.id/blog/cara-hitung-hpp-umkm-dan-margin-jual): Rumus HPP per porsi lengkap dengan contoh hitungan rupiah dan penentuan margin.
-- [Cara Mencatat Utang Pelanggan (Bayar Nanti) di Warung](https://akura.my.id/blog/cara-mencatat-pesanan-bayar-nanti-dan-kasbon-warung): Perbedaan Open Bill meja vs buku kasbon lintas hari dan format tabelnya.
-- [Cara Pakai Barcode Scanner di Kasir HP](https://akura.my.id/blog/cara-pakai-barcode-scanner-di-kasir-hp): Panduan scan pakai kamera HP, scanner USB OTG, dan Bluetooth HID.
-- [Cara Tutup Shift Kasir Tanpa Selisih Uang](https://akura.my.id/blog/cara-tutup-shift-kasir-tanpa-selisih-kas): Rumus cek kas laci tunai vs QRIS dan pencatatan pengeluaran harian.
+- [Indeks Blog UMKM](https://www.akura.my.id/blog): Daftar artikel panduan kasir dan pembukuan untuk warung dan UMKM Indonesia.
+- [Cara Memilih Aplikasi Kasir untuk Warung](https://www.akura.my.id/blog/cara-memilih-aplikasi-kasir-untuk-warung): 5 syarat praktis sebelum memasang aplikasi POS di warung.
+- [Aplikasi Kasir Tanpa Internet untuk UMKM](https://www.akura.my.id/blog/aplikasi-kasir-tanpa-internet-untuk-umkm): Cara kerja kasir offline-first dan dua lapis cadangan data yang aman.
+- [Cara Hitung HPP untuk UMKM Warung & Kopi](https://www.akura.my.id/blog/cara-hitung-hpp-umkm-dan-margin-jual): Rumus HPP per porsi lengkap dengan contoh hitungan rupiah dan penentuan margin.
+- [Cara Mencatat Utang Pelanggan (Bayar Nanti) di Warung](https://www.akura.my.id/blog/cara-mencatat-pesanan-bayar-nanti-dan-kasbon-warung): Perbedaan Open Bill meja vs buku kasbon lintas hari dan format tabelnya.
+- [Cara Pakai Barcode Scanner di Kasir HP](https://www.akura.my.id/blog/cara-pakai-barcode-scanner-di-kasir-hp): Panduan scan pakai kamera HP, scanner USB OTG, dan Bluetooth HID.
+- [Cara Tutup Shift Kasir Tanpa Selisih Uang](https://www.akura.my.id/blog/cara-tutup-shift-kasir-tanpa-selisih-kas): Rumus cek kas laci tunai vs QRIS dan pencatatan pengeluaran harian.
 
 ## Dokumen Lengkap untuk LLM & Legal
-- [llms-full.txt](https://akura.my.id/llms-full.txt): Ringkasan lengkap fitur, tabel harga, dan FAQ dalam satu berkas teks.
-- [Kebijakan Privasi](https://akura.my.id/privacy): Prinsip kepemilikan data offline-first dan cakupan izin Google Drive pribadi (drive.file).
-- [Ketentuan Layanan](https://akura.my.id/terms): Ketentuan penggunaan Free, Pro prabayar, Lisensi Versi Beku LTS, dan Token AI.
+- [llms-full.txt](https://www.akura.my.id/llms-full.txt): Ringkasan lengkap fitur, tabel harga, dan FAQ dalam satu berkas teks.
+- [Kebijakan Privasi](https://www.akura.my.id/privacy): Prinsip kepemilikan data offline-first dan cakupan izin Google Drive pribadi (drive.file).
+- [Ketentuan Layanan](https://www.akura.my.id/terms): Ketentuan penggunaan Free, Pro prabayar, Lisensi Versi Beku LTS, dan Token AI.

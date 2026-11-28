@@ -85,8 +85,8 @@ export const brandConfig: BrandConfig = {
     id: 'Kasir Offline-First untuk UMKM Indonesia',
     en: 'Offline-First POS for Indonesian Small Businesses',
   },
-  domain: 'akura.my.id',
-  siteUrl: 'https://akura.my.id',
+  domain: 'www.akura.my.id',
+  siteUrl: 'https://www.akura.my.id',
   logo: {
     src: '/logo-akura.png',
     alt: 'Logo resmi AKURA POS',
