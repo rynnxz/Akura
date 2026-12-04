@@ -30,13 +30,21 @@ export function AboutAkuraStrip() {
                 Apa itu {BRAND_NAME}?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-foreground sm:text-base">
-                <strong>{BRAND_NAME}</strong> adalah aplikasi kasir (POS) offline-first untuk UMKM
-                Indonesia, seperti warung kelontong, warkop, kedai kopi kecil, pedagang kaki lima,
-                dan usaha mahasiswa. Seluruh transaksi kasir, stok barang, scan barcode, shift kas,
-                dan laporan laba-rugi disimpan langsung di perangkat tanpa bergantung pada koneksi
-                internet, lalu bisa dicadangkan ke file lokal{' '}
+                <strong>{BRAND_NAME}</strong> adalah aplikasi kasir (POS) offline-first buatan{' '}
+                <strong>{brandConfig.creator.name}</strong> di {brandConfig.creator.location} untuk
+                UMKM Indonesia, seperti warung kelontong, warkop, kedai kopi kecil, pedagang kaki
+                lima, dan usaha mahasiswa. Seluruh transaksi kasir, Open Bill (Simpan Pesanan), stok
+                barang, scan barcode, shift kas, dan laporan laba-rugi disimpan langsung di perangkat
+                tanpa bergantung pada koneksi internet atau server cloud, lalu bisa dicadangkan ke
+                file lokal{' '}
                 <code className="font-tabular font-bold">{brandConfig.backupExtension}</code> atau
                 Google Drive milik pemilik toko sendiri.
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                Fokus rilis v{brandConfig.download.version}: kasir 1 perangkat utama per toko dengan
+                paket Free (Rp0), Pro Prabayar, dan Lisensi Sekali Bayar (tanpa paket Enterprise).
+                Fitur multi-cabang dan multi-staf belum tersedia saat ini dan masuk tahap
+                pengembangan berikutnya.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3 text-xs font-extrabold">

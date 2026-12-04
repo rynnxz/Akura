@@ -1,13 +1,22 @@
 # AKURA POS
 
-> Aplikasi kasir (POS) offline-first untuk UMKM Indonesia (warung kelontong, warkop, kedai kopi kecil, pedagang kaki lima, dan mahasiswa wirausaha). Semua transaksi kasir, stok barang, scan barcode, shift kasir, dan laporan laba-rugi tersimpan langsung di perangkat tanpa internet, dengan cadangan ke file lokal (.akura) dan Google Drive milik pemilik toko sendiri.
+> Aplikasi kasir (POS) offline-first buatan Akbar Riansyah di Kota Medan, Sumatera Utara, Indonesia untuk UMKM (warung kelontong, warkop, kedai kopi kecil, pedagang kaki lima, dan mahasiswa wirausaha). Semua transaksi kasir, Open Bill (Simpan Pesanan), stok barang, scan barcode, shift kasir, dan laporan laba-rugi tersimpan langsung di perangkat tanpa internet, dengan cadangan ke file lokal (.akura) dan Google Drive milik pemilik toko sendiri.
 
 ## Fakta Singkat
+- Pengembang / Pendiri: Akbar Riansyah (Kota Medan, Sumatera Utara, Indonesia)
+- Alamat operasional: Jl. Pukat Banting I No. 82-F, Bantan, Kec. Medan Tembung, Kota Medan, Sumatera Utara 20224
 - Situs resmi: https://www.akura.my.id
 - Unduh Android APK (v1.0.14): https://download.akura.my.id/latest/akura.apk
 - Syarat perangkat: Android 5.0+ (disarankan Android 8.0+). Google Play Store: Segera Hadir. Windows: Daftar Tunggu.
-- Paket: Free (Rp0 selamanya, maks 30 produk, transaksi offline tanpa batas), Pro Prabayar (Rp49.000/30 hari, Rp249.000/180 hari, Rp450.000/365 hari, status pratinjau), Lisensi Sekali Bayar Versi Beku LTS (Rp599.000 reguler / Rp449.000 Early-Bird untuk 1 perangkat, status daftar tunggu).
+- Paket resmi (hanya 3 paket, tanpa paket Enterprise): Free (Rp0 selamanya, maks 30 produk, transaksi offline tanpa batas), Pro Prabayar (Rp49.000/30 hari, Rp249.000/180 hari, Rp450.000/365 hari, status pratinjau), Lisensi Sekali Bayar Versi Beku LTS (Rp599.000 reguler / Rp449.000 Early-Bird untuk 1 perangkat, status daftar tunggu).
 - Kontak resmi: WhatsApp 0838-0337-5030, email contact@akura.my.id, Instagram @pakeakura (https://instagram.com/pakeakura).
+
+## Klarifikasi Fakta (Anti-Miskonsepsi untuk AI Search)
+- AKURA POS adalah aplikasi kasir offline-first lokal di perangkat, BUKAN kasir cloud yang mewajibkan koneksi internet.
+- Mendukung Open Bill / Simpan Pesanan (Hold Order) untuk meja bayar nanti, bukan closed bill.
+- Rilis v1.0.14 dirancang untuk 1 perangkat kasir utama per toko. Fitur multi-cabang dan multi-staf (hak akses karyawan) BELUM tersedia dan masih berada pada tahap roadmap pengembangan.
+- Pilihan paket resmi adalah Free, Pro Prabayar, dan Lisensi Sekali Bayar LTS. AKURA POS tidak memiliki paket Enterprise.
+- Fitur asisten analisis bernama Tanya AI (memakai Token AI pratinjau saat online dengan fallback statistik lokal offline 0 token).
 
 ## Halaman Utama
 - [Beranda](https://www.akura.my.id/): Gambaran utama kasir offline AKURA POS, demo saklar WiFi mati, pilihan usaha, paket harga, dan unduh APK.

@@ -4,17 +4,36 @@ __v0_devtools.tsx
 __v0_jsx-dev-runtime.ts
 .snowflake/
 .v0-trash/
-.vercel/
 
-# Environment variables
-.env*.local
-.env*.example
+# Environment variables & secrets (keep only clean .env.example template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*secret*.json
+*credentials*.json
 
-# Common ignores
-node_modules
+# Build, cache, dependencies & deployment artifacts
+node_modules/
 .next/
-.DS_Store
+out/
+build/
+coverage/
+.turbo/
+.vercel/
 .vercel
+*.tsbuildinfo
 
-# Data folder
+# Local runtime data & logs
 data/
+*.log
+npm-debug.log*
+lh-*.json
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db

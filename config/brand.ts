@@ -55,6 +55,29 @@ export interface BrandConfig {
     jurisdiction: string
     lastUpdatedISO: string
   }
+  businessInfo: {
+    brandLabel: string
+    productLabel: string
+    // OWNER INPUT REQUIRED: Ganti dengan alamat bisnis/operasional asli AKURA
+    // atau set env var NEXT_PUBLIC_AKURA_BUSINESS_ADDRESS sebelum verifikasi Duitku.
+    operationalAddress: string
+    addressLocality: string
+    addressRegion: string
+    postalCode: string
+    isAddressPlaceholder: boolean
+    supportHours: {
+      id: string
+      en: string
+    }
+  }
+  creator: {
+    name: string
+    role: {
+      id: string
+      en: string
+    }
+    location: string
+  }
   features: {
     showTestimonials: boolean
   }
@@ -67,6 +90,13 @@ export interface BrandConfig {
     sentence2: { id: string; en: string }
   }
 }
+
+export const DEFAULT_OPERATIONAL_ADDRESS =
+  'Jl. Pukat Banting I No. 82-F, Bantan, Kec. Medan Tembung, Kota Medan, Sumatera Utara 20224'
+
+const configuredBusinessAddress = (
+  process.env.NEXT_PUBLIC_AKURA_BUSINESS_ADDRESS ?? ''
+).trim()
 
 export const brandConfig: BrandConfig = {
   brandName: 'AKURA POS',
@@ -122,7 +152,28 @@ export const brandConfig: BrandConfig = {
     // TODO: Ganti dengan nama badan hukum resmi (PT/CV) sebelum penagihan komersial dibuka
     entityNamePlaceholder: 'Tim Produk AKURA POS',
     jurisdiction: 'Republik Indonesia',
-    lastUpdatedISO: '2026-11-23',
+    lastUpdatedISO: '2026-12-04',
+  },
+  businessInfo: {
+    brandLabel: 'AKURA',
+    productLabel: 'AKURA POS',
+    operationalAddress: configuredBusinessAddress || DEFAULT_OPERATIONAL_ADDRESS,
+    addressLocality: 'Kota Medan',
+    addressRegion: 'Sumatera Utara',
+    postalCode: '20224',
+    isAddressPlaceholder: false,
+    supportHours: {
+      id: 'Senin - Sabtu, 09.00 - 17.00 WIB',
+      en: 'Monday - Saturday, 09:00 - 17:00 WIB',
+    },
+  },
+  creator: {
+    name: 'Akbar Riansyah',
+    role: {
+      id: 'Pengembang & Pendiri AKURA POS',
+      en: 'Founder & Software Developer of AKURA POS',
+    },
+    location: 'Kota Medan, Sumatera Utara, Indonesia',
   },
   features: {
     showTestimonials: false,

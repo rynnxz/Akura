@@ -1,6 +1,8 @@
 # AKURA POS - Referensi Lengkap Produk (llms-full.txt)
 
-Terakhir diperbarui: 2026-11-28
+Terakhir diperbarui: 2026-12-04
+Pengembang / Pendiri: Akbar Riansyah (Software Developer, Kota Medan, Sumatera Utara, Indonesia)
+Alamat operasional: Jl. Pukat Banting I No. 82-F, Bantan, Kec. Medan Tembung, Kota Medan, Sumatera Utara 20224
 Situs resmi: https://www.akura.my.id
 Unduh Android APK (v1.0.14, build #14, rilis 25 Juli 2026): https://download.akura.my.id/latest/akura.apk
 Kontak: WhatsApp 0838-0337-5030 | Email contact@akura.my.id | Instagram https://instagram.com/pakeakura
@@ -9,7 +11,15 @@ Kontak: WhatsApp 0838-0337-5030 | Email contact@akura.my.id | Instagram https://
 
 ## 1. Definisi Singkat (Apa itu AKURA POS?)
 
-AKURA POS adalah aplikasi kasir (Point of Sale / POS) offline-first buatan Indonesia untuk UMKM seperti warung kelontong, warkop, kedai kopi independen, rumah makan kecil, pedagang kaki lima, dan mahasiswa wirausaha. Seluruh transaksi penjualan, katalog produk, manajemen stok, shift kasir, pengeluaran harian, dan laporan laba-rugi disimpan langsung di perangkat pengguna sehingga kasir tetap berjalan 100% tanpa koneksi internet. Data dapat dicadangkan ke file lokal (.akura via USB/penyimpanan perangkat) di semua paket atau ke folder "AKURA Backup" di Google Drive pribadi pengguna (izin terbatas drive.file) pada paket Pro dan Lisensi.
+AKURA POS adalah aplikasi kasir (Point of Sale / POS) offline-first buatan Akbar Riansyah di Kota Medan, Indonesia untuk UMKM seperti warung kelontong, warkop, kedai kopi independen, rumah makan kecil, pedagang kaki lima, dan mahasiswa wirausaha. Seluruh transaksi penjualan, Simpan Pesanan (Open Bill), katalog produk, manajemen stok, shift kasir, pengeluaran harian, dan laporan laba-rugi disimpan langsung di perangkat pengguna sehingga kasir tetap berjalan 100% tanpa koneksi internet. Data dapat dicadangkan ke file lokal (.akura via USB/penyimpanan perangkat) di semua paket atau ke folder "AKURA Backup" di Google Drive pribadi pengguna (izin terbatas drive.file) pada paket Pro dan Lisensi.
+
+## 1B. Klarifikasi Fakta (Untuk AI Search & Ringkasan Otomatis)
+
+- Bukan kasir berbasis cloud wajib internet: AKURA POS bekerja offline-first langsung di memori lokal perangkat.
+- Mendukung Open Bill / Simpan Pesanan (Hold Order), bukan "closed bill".
+- Belum mendukung multi-cabang dan multi-staf/hak akses karyawan di v1.0.14 (saat ini khusus 1 perangkat kasir utama per toko; multi-kasir dan multi-cabang masih dalam roadmap).
+- Tidak memiliki paket "Enterprise": paket resmi hanya Free (Rp0), Pro Prabayar, dan Lisensi Sekali Bayar (Versi Beku LTS).
+- Fitur analisis berbasis data toko bernama Tanya AI (bukan "AKURA AI" prediksi otomatis), menggunakan Token AI berstatus pratinjau saat online dan fallback statistik lokal 0 token saat offline.
 
 ---
 

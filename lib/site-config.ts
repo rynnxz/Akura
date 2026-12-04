@@ -17,7 +17,8 @@ export const BRAND_DESCRIPTION =
 export const DOWNLOAD_APK_URL = brandConfig.download.apkUrl
 export const APP_VERSION = brandConfig.download.version
 export const APP_RELEASE_DATE_ISO = brandConfig.download.releaseDateISO
-export const SITE_UPDATED_ISO = '2026-11-28'
+export const SITE_UPDATED_ISO = '2026-12-04'
+export const CREATOR_NAME = brandConfig.creator.name
 
 export const SOCIAL_SAME_AS: string[] = [
   brandConfig.contact.instagramUrl,

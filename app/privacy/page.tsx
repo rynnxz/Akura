@@ -78,7 +78,16 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="text-base font-extrabold text-foreground">
-                5. Kontak Privasi & Penghapusan Data
+                5. Pengujian Pembayaran Duitku Sandbox
+              </h2>
+              <p className="mt-2">
+                Halaman pengujian pembayaran (<code>/sandbox-payment</code>) digunakan khusus untuk verifikasi teknis integrasi payment gateway Duitku di lingkungan Sandbox. Data uji yang dimasukkan (nama penguji, email uji, nomor HP opsional, dan ID transaksi Sandbox) hanya dikirim ke endpoint Sandbox Duitku untuk pengujian alur transaksi dan callback, tidak digunakan untuk penagihan dana asli.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-base font-extrabold text-foreground">
+                6. Kontak Privasi, Alamat Operasional &amp; Penghapusan Data
               </h2>
               <p className="mt-2">
                 Untuk pertanyaan privasi atau permintaan penghapusan data daftar tunggu/akun, hubungi kami melalui email{' '}
@@ -87,10 +96,26 @@ export default function PrivacyPage() {
                   className="font-semibold text-primary underline"
                 >
                   {brandConfig.contact.supportEmail}
-                </a>{' '}
-                atau WhatsApp resmi di{' '}
+                </a>
+                , WhatsApp resmi di{' '}
                 <span className="font-tabular font-semibold text-foreground">
                   {brandConfig.contact.whatsappDisplay}
+                </span>
+                , atau Instagram{' '}
+                <a
+                  href={brandConfig.contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-primary underline"
+                >
+                  {brandConfig.contact.instagramHandle}
+                </a>
+                .
+              </p>
+              <p className="mt-2">
+                Alamat operasional {brandConfig.businessInfo.brandLabel}:{' '}
+                <span className="font-semibold text-foreground">
+                  {brandConfig.businessInfo.operationalAddress}
                 </span>
                 .
               </p>

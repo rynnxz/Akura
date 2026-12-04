@@ -59,6 +59,12 @@ const extraOperationalFaqs = [
     answer:
       'Saat ini rilis resmi tersedia melalui file APK Android langsung di halaman Download. Versi Google Play Store sedang disiapkan (segera hadir), sedangkan versi Windows dibuka melalui daftar tunggu.',
   },
+  {
+    id: 'who_developed_akura',
+    category: 'Operasional & Perangkat',
+    question: 'Siapa pengembang di balik AKURA POS?',
+    answer: `AKURA POS dikembangkan oleh ${brandConfig.creator.name} di ${brandConfig.creator.location} (alamat operasional: ${brandConfig.businessInfo.operationalAddress}). Produk ini dibangun khusus sebagai aplikasi kasir offline-first 1 perangkat untuk UMKM Indonesia dengan tiga paket resmi: Free (Rp0), Pro Prabayar, dan Lisensi Sekali Bayar LTS (tanpa paket Enterprise).`,
+  },
 ]
 
 const categorizedFaqs = [
@@ -157,7 +163,20 @@ export default function FaqPage() {
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Kamu bisa langsung coba paket Free Rp0 di HP Android atau tanya langsung ke tim kami via
-            WhatsApp.
+            WhatsApp ({brandConfig.contact.whatsappDisplay}), email{' '}
+            <a
+              href={`mailto:${brandConfig.contact.supportEmail}`}
+              className="font-semibold text-primary underline underline-offset-4"
+            >
+              {brandConfig.contact.supportEmail}
+            </a>
+            , atau Instagram {brandConfig.contact.instagramHandle}.
+          </p>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Alamat operasional {brandConfig.businessInfo.brandLabel}:{' '}
+            <span className="font-semibold text-foreground">
+              {brandConfig.businessInfo.operationalAddress}
+            </span>
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link

@@ -203,7 +203,7 @@ export const pricingConfig: PricingConfig = {
         },
         {
           id: 'Riwayat laporan 30 hari terakhir di layar',
-          en: '30-day on-screen report history & basic COGS (HPP) calculator',
+          en: '30-day on-screen report history',
         },
         {
           id: `Backup lokal ke file (${brandConfig.backupExtension} / USB) selalu aktif + 5 Token AI awal`,

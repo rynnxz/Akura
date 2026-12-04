@@ -13,6 +13,7 @@ import { pricingConfig } from '../content/pricing.ts'
 import { useCasePages } from '../content/use-cases.ts'
 import { blogPosts } from '../content/blog.ts'
 import { brandConfig } from '../config/brand.ts'
+import { sandboxTestProducts } from '../config/duitku-sandbox.ts'
 
 function collectStrings(obj: unknown, prefix = 'root'): Array<{ path: string; value: string }> {
   if (typeof obj === 'string') return [{ path: prefix, value: obj }]
@@ -68,6 +69,7 @@ const allContentStrings = [
   ...collectStrings(useCasePages, 'useCasePages'),
   ...collectStrings(blogPosts, 'blogPosts'),
   ...collectStrings(brandConfig, 'brandConfig'),
+  ...collectStrings(sandboxTestProducts, 'sandboxTestProducts'),
 ]
 
 for (const item of allContentStrings) {

@@ -8,6 +8,7 @@ import { BusinessPickerScene } from '@/components/scenes/business-picker-scene'
 import { PricingScene } from '@/components/scenes/pricing-scene'
 import { DownloadWaitlistScene } from '@/components/scenes/download-waitlist-scene'
 import { AboutAkuraStrip } from '@/components/scenes/about-akura-strip'
+import { BusinessContactScene } from '@/components/scenes/business-contact-scene'
 import { FaqFooterScene } from '@/components/scenes/faq-footer-scene'
 import { JsonLd } from '@/components/seo/json-ld'
 import { landingFaqItems } from '@/content/faq'
@@ -54,6 +55,8 @@ export default function Page() {
           <DownloadWaitlistScene />
           {/* GEO Definition Strip: "Apa itu AKURA POS?" */}
           <AboutAkuraStrip />
+          {/* Business Information, Operational Address, Support & Duitku Sandbox Entry */}
+          <BusinessContactScene />
           {/* Scene 6: 5 Closed FAQs (SSR-rendered) + Unified Footer */}
           <FaqFooterScene showAllFaqLink />
         </main>

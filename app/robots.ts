@@ -6,12 +6,14 @@ import {
   AI_TRAINING_CRAWLERS,
 } from '@/lib/site-config'
 
+const DISALLOWED_PATHS = ['/api/', '/sandbox-payment', '/callback']
+
 export default function robots(): MetadataRoute.Robots {
   const rules: MetadataRoute.Robots['rules'] = [
     {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/'],
+      disallow: DISALLOWED_PATHS,
     },
   ]
 
@@ -20,7 +22,7 @@ export default function robots(): MetadataRoute.Robots {
       rules.push({
         userAgent: bot,
         allow: '/',
-        disallow: ['/api/'],
+        disallow: DISALLOWED_PATHS,
       })
     }
   } else if (AI_CRAWLER_POLICY === 'allow-search-only') {
@@ -28,7 +30,7 @@ export default function robots(): MetadataRoute.Robots {
       rules.push({
         userAgent: bot,
         allow: '/',
-        disallow: ['/api/'],
+        disallow: DISALLOWED_PATHS,
       })
     }
     for (const bot of AI_TRAINING_CRAWLERS) {

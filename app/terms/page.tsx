@@ -84,6 +84,33 @@ export default function TermsPage() {
                 Paket isi ulang Token AI berlaku di semua paket saat perangkat terhubung ke internet dan aktif selama 12 bulan sejak tanggal pembelian Token AI terakhir. Analisis statistik lokal saat perangkat offline tetap tersedia tanpa memotong saldo Token AI (0 Token).
               </p>
             </section>
+
+            <section>
+              <h2 className="text-base font-extrabold text-foreground">
+                6. Pengujian Integrasi Duitku Sandbox &amp; Informasi Pengelola
+              </h2>
+              <p className="mt-2">
+                Halaman <code>/sandbox-payment</code> hanya melayani simulasi pembayaran di lingkungan Duitku Sandbox untuk keperluan pengujian dan verifikasi merchant. Transaksi di halaman tersebut tidak memungut dana sungguhan dan tidak mengaktifkan paket Pro maupun Lisensi produksi.
+              </p>
+              <p className="mt-2">
+                Pengelola: <strong className="text-foreground">{brandConfig.businessInfo.brandLabel}</strong> ({brandConfig.productName}). Website resmi:{' '}
+                <a href={`${brandConfig.siteUrl}/`} className="font-semibold text-primary underline">
+                  {brandConfig.siteUrl}/
+                </a>
+                . Email dukungan:{' '}
+                <a
+                  href={`mailto:${brandConfig.contact.supportEmail}`}
+                  className="font-semibold text-primary underline"
+                >
+                  {brandConfig.contact.supportEmail}
+                </a>
+                . Alamat operasional:{' '}
+                <span className="font-semibold text-foreground">
+                  {brandConfig.businessInfo.operationalAddress}
+                </span>
+                .
+              </p>
+            </section>
           </div>
         </article>
       </main>

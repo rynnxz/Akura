@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="border-t-2 border-border-strong bg-secondary/60 py-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-12">
-          {/* Brand Identity */}
+          {/* Brand Identity & Business Info */}
           <div className="md:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <Image
@@ -25,14 +25,38 @@ export function Footer() {
                 className="size-7 object-contain"
               />
               <span className="font-display text-base font-extrabold text-foreground">
-                {brandConfig.productName}
+                {brandConfig.businessInfo.brandLabel} ({brandConfig.productName})
               </span>
             </Link>
             <p className="mt-3 max-w-xs text-xs leading-relaxed text-muted-foreground">
-              {language === 'en' ? brandConfig.taglineShort.en : brandConfig.taglineShort.id}.
-              Transaksi lokal di perangkat, backup file {brandConfig.backupExtension}, dan sinkronisasi ke Google Drive pribadi.
+              {language === 'en' ? brandConfig.taglineShort.en : brandConfig.taglineShort.id}.{' '}
+              {t('footer.brandSummary')}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-tabular text-xs font-bold text-foreground">
+
+            {/* Operational Address & Website (Visible in Footer on Every Page) */}
+            <address className="mt-4 space-y-1.5 not-italic text-xs">
+              <div>
+                <span className="block font-tabular text-[11px] font-bold uppercase text-muted-foreground">
+                  {t('footer.addressLabel')}
+                </span>
+                <span className="font-semibold text-foreground">
+                  {brandConfig.businessInfo.operationalAddress}
+                </span>
+              </div>
+              <div>
+                <span className="font-tabular text-[11px] font-bold uppercase text-muted-foreground">
+                  {t('footer.websiteLabel')}:{' '}
+                </span>
+                <a
+                  href={`${brandConfig.siteUrl}/`}
+                  className="font-tabular font-bold text-foreground underline underline-offset-4 hover:text-primary"
+                >
+                  {brandConfig.siteUrl}/
+                </a>
+              </div>
+            </address>
+
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-tabular text-xs font-bold text-foreground">
               <a
                 href={buildWhatsAppUrl(
                   `Halo tim ${brandConfig.productName}, saya ingin bertanya soal aplikasi kasir.`
@@ -83,7 +107,7 @@ export function Footer() {
           {/* Product Links */}
           <nav aria-label="Navigasi Produk" className="md:col-span-3">
             <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-foreground">
-              Produk
+              {t('footer.colProduct')}
             </h3>
             <ul className="mt-3 space-y-1 text-xs font-bold text-muted-foreground">
               <li>
@@ -122,7 +146,7 @@ export function Footer() {
           {/* Use-Case Links */}
           <nav aria-label="Untuk Jenis Usaha" className="md:col-span-3">
             <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-foreground">
-              Untuk Usaha UMKM
+              {t('footer.colUseCases')}
             </h3>
             <ul className="mt-3 space-y-1 text-xs font-bold text-muted-foreground">
               <li>
@@ -163,7 +187,7 @@ export function Footer() {
           {/* Resources & Legal */}
           <nav aria-label="Panduan dan Legal" className="md:col-span-2">
             <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-foreground">
-              Panduan &amp; Legal
+              {t('footer.colLegal')}
             </h3>
             <ul className="mt-3 space-y-1 text-xs font-bold text-muted-foreground">
               <li>
@@ -174,6 +198,14 @@ export function Footer() {
               <li>
                 <Link href="/faq" className="inline-flex min-h-9 items-center hover:text-primary">
                   Tanya Jawab (FAQ)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/sandbox-payment"
+                  className="inline-flex min-h-9 items-center text-foreground hover:text-primary"
+                >
+                  {t('footer.sandboxLink')}
                 </Link>
               </li>
               <li>
@@ -191,7 +223,8 @@ export function Footer() {
         </div>
 
         <p className="mt-8 border-t border-dashed border-border-strong pt-4 font-tabular text-[11px] text-muted-foreground">
-          © {year} {brandConfig.productName}. {t('footer.copyrightSuffix')}
+          © {year} {brandConfig.businessInfo.brandLabel} ({brandConfig.productName}).{' '}
+          {t('footer.copyrightSuffix')}
         </p>
       </div>
     </footer>

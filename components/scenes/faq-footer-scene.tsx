@@ -39,7 +39,7 @@ export function FaqFooterScene({
                 href="/faq"
                 className="text-sm font-extrabold text-primary underline underline-offset-4 hover:opacity-80"
               >
-                Lihat semua tanya jawab
+                {t('faq.viewAllLink')}
               </Link>
             )}
           </div>

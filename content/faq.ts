@@ -111,6 +111,30 @@ export const faqItems: FaqItem[] = [
       en: `Yes, as long as you periodically export a ${brandConfig.backupExtension} backup file to USB or enable automatic Google Drive backup on Pro/License.`,
     },
   },
+  {
+    id: 'how_to_contact_support',
+    category: 'pricing_billing',
+    question: {
+      id: 'Bagaimana cara menghubungi dukungan pelanggan AKURA POS?',
+      en: 'How can I contact AKURA POS customer support?',
+    },
+    answer: {
+      id: `Hubungi kami lewat email ${brandConfig.contact.supportEmail}, WhatsApp ${brandConfig.contact.whatsappDisplay}, atau Instagram ${brandConfig.contact.instagramHandle} pada jam layanan Senin sampai Sabtu pukul 09.00 sampai 17.00 WIB.`,
+      en: `Reach us via email at ${brandConfig.contact.supportEmail}, WhatsApp ${brandConfig.contact.whatsappDisplay}, or Instagram ${brandConfig.contact.instagramHandle} from Monday to Saturday, 09:00 to 17:00 WIB.`,
+    },
+  },
+  {
+    id: 'sandbox_payment_testing',
+    category: 'pricing_billing',
+    question: {
+      id: 'Untuk apa halaman Uji Pembayaran Duitku Sandbox di website AKURA?',
+      en: 'What is the Duitku Sandbox Payment Test page on the AKURA website for?',
+    },
+    answer: {
+      id: 'Halaman /sandbox-payment disediakan khusus untuk pengujian integrasi teknis dan verifikasi merchant Duitku Sandbox. Halaman tersebut tidak menagih dana asli dan tidak mengaktifkan paket produksi.',
+      en: 'The /sandbox-payment page is strictly for Duitku Sandbox integration testing and merchant verification. It charges no real money and does not activate live production plans.',
+    },
+  },
 ]
 
 // Dedicated FAQ for /lisensi#faq

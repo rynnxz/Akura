@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { Resend } from 'resend'
 import { validateWaitlistSubmission, type WaitlistInput } from '@/lib/waitlist-schema'
 import { brandConfig, buildWhatsAppUrl } from '@/config/brand'
 
@@ -35,11 +36,11 @@ export async function POST(request: Request) {
         await fs.appendFile(path.join(dataDir, 'waitlist.jsonl'), JSON.stringify(record) + '\n', 'utf8')
         stored = true
       } catch {
-        // The webhook can still deliver the record.
+        // Webhook or email notification can still deliver the record.
       }
     }
 
-    const webhookUrl = process.env.WAITLIST_WEBHOOK_URL
+    const webhookUrl = process.env.WAITLIST_WEBHOOK_URL?.trim()
     if (webhookUrl) {
       try {
         const delivered = await fetch(webhookUrl, {
@@ -50,7 +51,39 @@ export async function POST(request: Request) {
         })
         stored = stored || delivered.ok
       } catch {
-        // Preserve a successful local submission if the optional webhook is offline.
+        // Preserve a successful local or email submission if the optional webhook is offline.
+      }
+    }
+
+    // Optional Resend email delivery (ideal for Vercel deployments without a database)
+    const resendApiKey = process.env.RESEND_API_KEY?.trim()
+    if (resendApiKey) {
+      try {
+        const resend = new Resend(resendApiKey)
+        const toEmail =
+          process.env.WAITLIST_NOTIFY_EMAIL?.trim() || brandConfig.contact.supportEmail
+        const fromEmail =
+          process.env.RESEND_FROM_EMAIL?.trim() || 'AKURA POS Waitlist <onboarding@resend.dev>'
+        const sendResult = await resend.emails.send({
+          from: fromEmail,
+          to: [toEmail],
+          subject: `[Waitlist AKURA POS] ${record.name} (${record.planInterest})`,
+          text: [
+            `Pendaftaran daftar tunggu baru di ${brandConfig.domain}:`,
+            `ID: ${record.id}`,
+            `Waktu: ${record.submittedAtISO}`,
+            `Nama: ${record.name}`,
+            `WhatsApp: ${record.whatsapp} (${record.normalizedWhatsapp})`,
+            `Jenis Usaha: ${record.businessType}`,
+            `Paket Diminati: ${record.planInterest}`,
+            `Perangkat / Catatan: ${record.notes || '-'}`,
+          ].join('\n'),
+        })
+        if (!sendResult.error) {
+          stored = true
+        }
+      } catch {
+        // Do not overwrite an already-stored local/webhook submission
       }
     }
 

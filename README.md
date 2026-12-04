@@ -53,7 +53,9 @@ Dimuat dan dioptimasi secara lokal melalui `next/font/google`:
 | `/lisensi` | **Halaman Lisensi Offline (LTS)** — Penjelasan lisensi sekali bayar plus **simulator kode perangkat & kode aktivasi offline** di browser (`lib/offline-license-demo.ts`). |
 | `/rilis` | **Catatan Rilis (Changelog)** — Riwayat pembaruan aplikasi AKURA POS (rute `/changelog` otomatis dialihkan ke `/rilis`). |
 | `/privacy` & `/terms` | **Halaman Legal** — Kebijakan Privasi serta Syarat & Ketentuan penggunaan. |
+| `/sandbox-payment` | **Uji Pembayaran Duitku Sandbox** — Halaman khusus verifikasi merchant & pengujian alur transaksi Duitku Sandbox (tanpa transaksi produksi). |
 | `/api/waitlist` | **Endpoint Daftar Tunggu** — Menerima pendaftaran waitlist dengan validasi & anti-spam *honeypot*. |
+| `/api/payments/duitku/*` | **Endpoint Duitku Sandbox (API V2)** — `GET /methods`, `POST /create`, `POST /callback` (verifikasi HMAC-SHA256 & anti-duplikat), dan `GET /status` (verifikasi status server-side). |
 
 ---
 
@@ -120,3 +122,10 @@ Website dapat berjalan penuh tanpa environment variable wajib. Untuk deployment 
 |---|---|
 | `WAITLIST_WEBHOOK_URL` | URL webhook (misalnya Google Apps Script, Telegram Bot, Make, atau Slack) untuk meneruskan pendaftaran dari `POST /api/waitlist` secara real-time. Di lingkungan lokal/VPS non-Vercel, data juga otomatis dicatat ke `data/waitlist.jsonl`. |
 | `NEXT_PUBLIC_DISABLE_ANALYTICS` | Set ke `true` untuk mematikan pelacakan event di `lib/analytics.ts` (`track()`). |
+| `NEXT_PUBLIC_AKURA_BUSINESS_ADDRESS` | Alamat operasional resmi AKURA yang ditampilkan pada beranda (`#kontak`) dan footer (atau ubah langsung di `config/brand.ts`). |
+| `DUITKU_MERCHANT_CODE` | Kode merchant Duitku **Sandbox** (khusus server-side, jangan pernah pakai prefix `NEXT_PUBLIC_`). |
+| `DUITKU_API_KEY` | API Key / Project Key Duitku **Sandbox** (khusus server-side). |
+| `DUITKU_ENV` | Wajib bernilai `sandbox`. Integrasi ini dikunci khusus mode Sandbox (`https://sandbox.duitku.com/webapi`). |
+| `DUITKU_SANDBOX_TEST_AMOUNT` | Opsional. Nominal produk uji Sandbox default dalam Rupiah (integer, minimal `10000`, default `10000`). |
+| `DUITKU_SIGNATURE_VERSION` | Opsional. Versi rumus HMAC-SHA256 Duitku API V2 (`2` direkomendasikan, atau `1`). |
+| `DUITKU_BASE_URL` | Opsional. Override origin publik untuk `callbackUrl` dan `returnUrl` (misalnya URL ngrok saat uji lokal). |

@@ -88,16 +88,42 @@ export function buildPageMetadata({
 }
 
 export const ORG_ID = `${SITE_URL}/#organization`
+export const FOUNDER_ID = `${SITE_URL}/#founder`
 export const WEBSITE_ID = `${SITE_URL}/#website`
 export const APP_ID = `${SITE_URL}/#software`
+
+export function buildFounderSchema() {
+  return {
+    '@type': 'Person',
+    '@id': FOUNDER_ID,
+    name: brandConfig.creator.name,
+    jobTitle: 'Founder & Software Developer',
+    description: `${brandConfig.creator.name} adalah pengembang dan pendiri ${BRAND_NAME}, aplikasi kasir (POS) offline-first untuk UMKM Indonesia yang berbasis di ${brandConfig.creator.location}.`,
+    url: SITE_URL,
+    email: brandConfig.contact.supportEmail,
+    worksFor: {
+      '@id': ORG_ID,
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: brandConfig.businessInfo.addressLocality,
+      addressRegion: brandConfig.businessInfo.addressRegion,
+      addressCountry: 'ID',
+    },
+  }
+}
 
 export function buildOrganizationSchema() {
   return {
     '@type': 'Organization',
     '@id': ORG_ID,
     name: BRAND_NAME,
+    alternateName: ['AKURA', 'Akura POS', 'Aplikasi Kasir AKURA'],
     url: SITE_URL,
     description: BRAND_DESCRIPTION,
+    founder: {
+      '@id': FOUNDER_ID,
+    },
     logo: {
       '@type': 'ImageObject',
       url: `${SITE_URL}${brandConfig.logo.src}`,
@@ -105,6 +131,18 @@ export function buildOrganizationSchema() {
       height: 1080,
     },
     email: brandConfig.contact.supportEmail,
+    ...(!brandConfig.businessInfo.isAddressPlaceholder
+      ? {
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: brandConfig.businessInfo.operationalAddress,
+            addressLocality: brandConfig.businessInfo.addressLocality,
+            addressRegion: brandConfig.businessInfo.addressRegion,
+            postalCode: brandConfig.businessInfo.postalCode,
+            addressCountry: 'ID',
+          },
+        }
+      : {}),
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: `+${brandConfig.contact.whatsappNumber}`,
@@ -120,9 +158,13 @@ export function buildWebSiteSchema() {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     name: BRAND_NAME,
+    alternateName: ['AKURA', 'Akura POS'],
     url: SITE_URL,
     description: BRAND_DESCRIPTION,
     inLanguage: 'id-ID',
+    creator: {
+      '@id': FOUNDER_ID,
+    },
     publisher: {
       '@id': ORG_ID,
     },
@@ -144,6 +186,7 @@ export function buildSoftwareApplicationSchema() {
     '@type': ['SoftwareApplication', 'MobileApplication'],
     '@id': APP_ID,
     name: BRAND_NAME,
+    alternateName: ['AKURA', 'Akura POS', 'Aplikasi Kasir AKURA'],
     url: SITE_URL,
     applicationCategory: 'BusinessApplication',
     operatingSystem: brandConfig.download.minAndroidVersion,
@@ -160,7 +203,13 @@ export function buildSoftwareApplicationSchema() {
       `${SITE_URL}/screens/profil-usaha.png`,
     ],
     description:
-      'Aplikasi kasir (POS) offline-first untuk UMKM Indonesia: transaksi tanpa internet, scan barcode kamera HP & USB/Bluetooth HID, Split Bill patungan, shift kasir, harga grosir bertingkat, laporan laba-rugi, dan backup lokal maupun Google Drive pribadi.',
+      'Aplikasi kasir (POS) offline-first buatan Akbar Riansyah di Medan, Indonesia untuk UMKM: transaksi lokal tanpa internet di 1 perangkat per toko, Open Bill / Simpan Pesanan, scan barcode kamera HP & USB/Bluetooth HID, Split Bill, shift kasir, harga grosir bertingkat, laporan laba-rugi, dan backup lokal (.akura) maupun Google Drive pribadi. Paket resmi: Free, Pro Prabayar, dan Lisensi Sekali Bayar LTS (belum tersedia multi-cabang/multi-staf atau paket Enterprise).',
+    author: {
+      '@id': FOUNDER_ID,
+    },
+    creator: {
+      '@id': FOUNDER_ID,
+    },
     featureList: [
       'Transaksi kasir 100% offline tanpa batas harian',
       'Scan barcode kamera HP dan scanner USB/Bluetooth HID',
@@ -292,9 +341,9 @@ export function buildBlogPostingSchema(article: BlogPostingSchemaInput) {
     keywords: article.keywords.join(', '),
     image: `${SITE_URL}/opengraph-image`,
     author: {
-      '@type': 'Organization',
-      '@id': ORG_ID,
-      name: BRAND_NAME,
+      '@type': 'Person',
+      '@id': FOUNDER_ID,
+      name: brandConfig.creator.name,
       url: SITE_URL,
     },
     publisher: {

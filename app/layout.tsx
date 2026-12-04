@@ -5,8 +5,8 @@ import Script from 'next/script'
 import { Toaster } from '@/components/ui/sonner'
 import { LanguageProvider } from '@/lib/language-context'
 import { JsonLd } from '@/components/seo/json-ld'
-import { SITE_URL, BRAND_NAME, BRAND_DESCRIPTION } from '@/lib/site-config'
-import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/seo'
+import { SITE_URL, BRAND_NAME, BRAND_DESCRIPTION, CREATOR_NAME } from '@/lib/site-config'
+import { buildOrganizationSchema, buildFounderSchema, buildWebSiteSchema } from '@/lib/seo'
 import './globals.css'
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -38,7 +38,12 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND_NAME}`,
   },
   description: BRAND_DESCRIPTION,
+  authors: [{ name: CREATOR_NAME, url: SITE_URL }],
+  creator: CREATOR_NAME,
+  publisher: BRAND_NAME,
   keywords: [
+    'AKURA POS',
+    'Akbar Riansyah',
     'aplikasi kasir offline',
     'aplikasi kasir UMKM gratis',
     'aplikasi kasir tanpa internet',
@@ -102,7 +107,7 @@ export const metadata: Metadata = {
 
 const globalGraphSchema = {
   '@context': 'https://schema.org',
-  '@graph': [buildOrganizationSchema(), buildWebSiteSchema()],
+  '@graph': [buildOrganizationSchema(), buildFounderSchema(), buildWebSiteSchema()],
 }
 
 export default function RootLayout({
@@ -118,6 +123,7 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="light dark" />
+        <link rel="alternate" type="text/plain" title="AKURA POS LLMs.txt" href="/llms.txt" />
         <Script src="/theme-init.js" strategy="beforeInteractive" />
         <JsonLd data={globalGraphSchema} />
       </head>
